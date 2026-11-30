@@ -110,6 +110,19 @@ footer a:hover { border-color: var(--ink); }
 .row .loc { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .row.cur .dt { color: var(--up); }
 
+/* Activities: watchlist of "comparable stocks" */
+.watch { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+.watch table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.watch th { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.watch td { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+.watch tr:last-child td { border-bottom: 0; }
+.watch .sym { font-family: var(--font-mono); font-weight: 600; font-size: 13px; background: var(--bg); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.watch .nm b { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+.watch .nm span { color: var(--muted); font-size: 13px; }
+.watch .since { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.watch .spark { width: 84px; height: 26px; display: block; }
+.watch .pill { font-family: var(--font-mono); font-size: 11px; color: var(--up); background: var(--up-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
 /* Recent: newest-first feed */
 .feed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .feed li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
@@ -137,6 +150,7 @@ footer a:hover { border-color: var(--ink); }
     <div class="brand"><b>colerjohnson</b>.com</div>
     <nav aria-label="Main">
       <a href="#experience">Experience</a>
+      <a href="#activities">Activities</a>
       <a href="#recent">Recent</a>
       <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
@@ -204,6 +218,16 @@ footer a:hover { border-color: var(--ink); }
         <div><div class="co">Country Club of New Canaan <em>· Bag Room</em></div><p>Ran the bag room and range and supported tournament operations.</p></div>
         <div class="loc">New Canaan, CT</div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="activities">
+    <h2>Activities · comparable holdings</h2>
+    <div class="watch">
+      <table>
+        <thead><tr><th>Ticker</th><th>Activity</th><th>Since</th><th>Trend</th><th>Status</th></tr></thead>
+        <tbody><tr><td><span class="sym">$AINU</span></td><td class="nm"><b>AI Northeastern Investment Teams</b><span>Investment Team Member · stock pitches</span></td><td class="since">Sep 2026</td><td><svg class="spark" data-seed="0" aria-hidden="true"></svg></td><td><span class="pill">Active</span></td></tr><tr><td><span class="sym">$GRC</span></td><td class="nm"><b>Global Research &amp; Consulting Group</b><span>Junior Insights Researcher · articles</span></td><td class="since">Sep 2026</td><td><svg class="spark" data-seed="1" aria-hidden="true"></svg></td><td><span class="pill">Active</span></td></tr><tr><td><span class="sym">$NUBC</span></td><td class="nm"><b>Northeastern Blockchain Club</b><span>Member · crypto custody research</span></td><td class="since">Sep 2025</td><td><svg class="spark" data-seed="2" aria-hidden="true"></svg></td><td><span class="pill">Active</span></td></tr><tr><td><span class="sym">$PIKP</span></td><td class="nm"><b>Pi Kappa Phi</b><span>Fraternity brother</span></td><td class="since">2025</td><td><svg class="spark" data-seed="3" aria-hidden="true"></svg></td><td><span class="pill">Active</span></td></tr><tr><td><span class="sym">$BPLS</span></td><td class="nm"><b>B+</b><span>Captain</span></td><td class="since">2025</td><td><svg class="spark" data-seed="4" aria-hidden="true"></svg></td><td><span class="pill">Captain</span></td></tr><tr><td><span class="sym">$WHSS</span></td><td class="nm"><b>Weston High School Soccer</b><span>Varsity captain</span></td><td class="since">2021–2025</td><td><svg class="spark" data-seed="5" aria-hidden="true"></svg></td><td><span class="pill">Alumni</span></td></tr></tbody>
+      </table>
     </div>
   </section>
 
@@ -312,6 +336,21 @@ footer a:hover { border-color: var(--ink); }
   window.addEventListener("resize", draw);
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
   draw();
+})();
+</script>
+
+<script>
+// Decorative upward sparklines for the activities watchlist
+(() => {
+  const up = getComputedStyle(document.documentElement).getPropertyValue("--up").trim();
+  document.querySelectorAll(".spark").forEach(svg => {
+    let seed = +svg.dataset.seed + 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const n = 12, pts = []; let v = 0.25;
+    for (let i = 0; i < n; i++) { v = Math.min(0.95, Math.max(0.05, v + (rnd() - 0.3) * 0.18)); pts.push(v); }
+    const d = pts.map((y, i) => `${i ? "L" : "M"}${(i / (n - 1) * 80 + 2).toFixed(1)},${(24 - y * 22).toFixed(1)}`).join(" ");
+    svg.setAttribute("viewBox", "0 0 84 26");
+    svg.innerHTML = `<path d="${d}" fill="none" stroke="${up}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
 })();
 </script>
 </body>

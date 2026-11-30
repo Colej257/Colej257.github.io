@@ -65,12 +65,7 @@ button { font: inherit; }
 .ball-link svg { overflow: visible; }
 .ball-link .ball { transform-box: view-box; transform-origin: 55px 52px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
 .ball-link .tee-g { transform-box: view-box; transform-origin: 55px 140px; }
-.club { position: absolute; left: 77px; top: -114px; width: 65px; height: 200px; overflow: visible; pointer-events: none; transform-origin: 24.5px 0;
-  filter: drop-shadow(0 5px 5px rgba(0,0,0,.35)); opacity: 0; transform: translate(60px,-36px) rotate(-16deg);
-  transition: transform .5s cubic-bezier(.2,.9,.3,1.12), opacity .22s ease-out; }
-.ball-link:hover .club, .ball-link:focus-visible .club { opacity: 1; transform: none; }
-.ball-link.hit .club { opacity: 1; transform: rotate(74deg); transition: transform .08s linear; }
-.swoosh { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; opacity: 0; }
+.ball-link:hover .ball { transform: translateY(-3px); }
 .puff { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #7fbf5e; pointer-events: none; opacity: 0; }
 .ball-link .tag { margin-top: 2px; font-family: var(--print); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); background: var(--paper); padding: 3px 9px; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,.35); transform: rotate(-3deg); }
 .pencil { left: 6vw; top: 14vh; transform: rotate(-28deg); }
@@ -267,28 +262,6 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   <ellipse cx="13" cy="5" rx="11" ry="3" fill="#f6e2b8" stroke="#8d6d3c" stroke-width=".6"/>
 </svg>
 <a class="ball-link" id="ballLink" href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener" aria-label="Cole's LinkedIn">
-  <svg class="swoosh" id="swoosh" aria-hidden="true">
-    <defs>
-      <linearGradient id="swG" gradientUnits="userSpaceOnUse" x1="112" y1="78" x2="-70" y2="-45"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
-      <filter id="swB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
-    </defs>
-    <path d="M 112 78 A 192 192 0 0 1 -72 -46" fill="none" stroke="url(#swG)" stroke-width="20" stroke-linecap="round" filter="url(#swB)"/>
-    <path d="M 112 78 A 192 192 0 0 1 -72 -46" fill="none" stroke="url(#swG)" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-  <svg class="club" id="club" viewBox="0 0 80 245" aria-hidden="true">
-    <defs>
-      <linearGradient id="shaft" x1="0" x2="1"><stop offset="0" stop-color="#7d8288"/><stop offset=".45" stop-color="#eef1f4"/><stop offset="1" stop-color="#6b7076"/></linearGradient>
-      <linearGradient id="grip" x1="0" x2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset=".5" stop-color="#4a4a4a"/><stop offset="1" stop-color="#111"/></linearGradient>
-      <radialGradient id="crown" cx=".6" cy=".3" r=".9"><stop offset="0" stop-color="#5a5f66"/><stop offset=".5" stop-color="#26292e"/><stop offset="1" stop-color="#0d0e10"/></radialGradient>
-    </defs>
-    <rect x="26" y="0" width="8" height="62" rx="3" fill="url(#grip)"/>
-    <path d="M26 10h8M26 20h8M26 30h8M26 40h8M26 50h8" stroke="#000" stroke-width=".6" opacity=".5"/>
-    <path d="M27.5 60 L29 214 L31.5 214 L32.5 60 Z" fill="url(#shaft)"/>
-    <path d="M28 210 Q27 222 22 226 L22 238 Q40 246 62 238 Q72 232 66 220 Q58 210 32 210 Z" fill="url(#crown)" stroke="#050505" stroke-width=".8"/>
-    <path d="M22 226 L22 238" stroke="#b9bec4" stroke-width="2.2"/>
-    <path d="M36 216 Q52 214 62 221" fill="none" stroke="#8a9098" stroke-width=".8" opacity=".7"/>
-    <text x="44" y="232" font-family="Barlow Condensed, sans-serif" font-size="6" font-weight="700" fill="#c9a24a" text-anchor="middle">CJ</text>
-  </svg>
   <svg width="110" height="150" viewBox="0 0 110 150" aria-hidden="true">
     <defs>
       <radialGradient id="bShade" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f4f5f1"/><stop offset=".75" stop-color="#d9ddd6"/><stop offset=".93" stop-color="#aeb4ad"/><stop offset="1" stop-color="#8f978f"/></radialGradient>
@@ -308,8 +281,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
       <circle cx="55" cy="52" r="40" fill="url(#bShade)"/>
       <g id="dimples" clip-path="url(#bClip)"></g>
       <g clip-path="url(#bClip)" opacity=".78">
-        <text x="63" y="57" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-style="italic" font-size="13" fill="#15181c" transform="rotate(-12 63 57) skewX(-8)">CJ</text>
-        <text x="60" y="66" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="4.6" letter-spacing=".8" fill="#b3261e" transform="rotate(-12 60 66)">NORTHEASTERN</text>
+        <text x="63" y="57" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-style="italic" font-size="12" fill="#1d5236" transform="rotate(-10 63 57)">CJ</text>
       </g>
       <circle cx="55" cy="52" r="40" fill="url(#bAO)"/>
       <circle cx="55" cy="52" r="40" fill="url(#bRim)"/>
@@ -432,7 +404,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
       <section class="panel" data-name="Course map" hidden>
         <div class="map-head"><h2>Course map</h2><span class="small">Back of the card · the course so far</span></div>
         <div class="holes" id="holes"></div>
-        <div class="rules"><span><b>Local rules</b>Click the card to flip it.</span><span>The ball on the grass is my LinkedIn.</span><span>Arrow keys work too.</span><span>Play it as it lies.</span></div>
+        <div class="rules"><span><b>Local rules</b>Click the card to flip it.</span><span>Hit the ball on the grass for my LinkedIn.</span><span>Arrow keys work too.</span><span>Play it as it lies.</span></div>
               <div class="fine">Card 4 of 4 · Back of the card</div>
       </section>
     </div>
@@ -539,66 +511,49 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   const slug = n => n.toLowerCase().replace(/\s+/g, "-");
   const fromHash = () => { const k = panels.findIndex(p => slug(p.dataset.name) === location.hash.slice(1)); return k < 0 ? 0 : k; };
 
-  // 3D golf ball dimples: Fibonacci points on a sphere, projected and foreshortened toward the edge.
-  // Dimples are cups, so the side facing the light (top-left) is shaded and the far side catches light.
+  // Golf ball dimples: evenly spaced points on a sphere, foreshortened toward the edge. One clean cup each.
   (() => {
     const g = document.getElementById("dimples"); if (!g) return;
-    const NS = "http://www.w3.org/2000/svg", cx = 55, cy = 52, R = 40, N = 420, ga = Math.PI * (3 - Math.sqrt(5));
-    const tiltX = -0.35, tiltY = 0.25, L = [-0.55, -0.6, 0.58];
-    const frag = document.createDocumentFragment();
-    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); frag.appendChild(e); };
+    const NS = "http://www.w3.org/2000/svg", cx = 55, cy = 52, R = 40, N = 190, ga = Math.PI * (3 - Math.sqrt(5));
+    const tiltX = -0.35, tiltY = 0.25, frag = document.createDocumentFragment();
+    const add = attrs => { const e = document.createElementNS(NS, "ellipse"); for (const k in attrs) e.setAttribute(k, attrs[k]); frag.appendChild(e); };
     for (let i = 0; i < N; i++) {
       const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i;
       const x = Math.cos(t) * r, z = Math.sin(t) * r;
       const y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX), z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
       const x3 = x * Math.cos(tiltY) + z2 * Math.sin(tiltY), z3 = -x * Math.sin(tiltY) + z2 * Math.cos(tiltY);
-      if (z3 <= 0.05) continue;
-      const px = cx + x3 * R, py = cy + y2 * R, s0 = 2.35;
-      const rx = (s0 * Math.max(z3, 0.12)).toFixed(2), ry = s0.toFixed(2);
-      const rot = `rotate(${(Math.atan2(y2, x3) * 180 / Math.PI).toFixed(1)} ${px.toFixed(2)} ${py.toFixed(2)})`;
-      const lit = Math.max(0, x3 * L[0] + y2 * L[1] + z3 * L[2]);
-      const edge = 1 - z3;
-      add("ellipse", { cx: px.toFixed(2), cy: py.toFixed(2), rx, ry, transform: rot, fill: `rgba(120,128,120,${(0.06 + 0.10 * edge).toFixed(3)})` });
-      add("ellipse", { cx: (px - 0.55).toFixed(2), cy: (py - 0.55).toFixed(2), rx: (rx * 0.8).toFixed(2), ry: (ry * 0.8).toFixed(2), transform: rot, fill: `rgba(70,78,72,${(0.10 + 0.12 * lit).toFixed(3)})` });
-      add("ellipse", { cx: (px + 0.75).toFixed(2), cy: (py + 0.75).toFixed(2), rx: (rx * 0.5).toFixed(2), ry: (ry * 0.5).toFixed(2), transform: rot, fill: `rgba(255,255,255,${(0.25 + 0.45 * lit).toFixed(3)})` });
+      if (z3 <= 0.1) continue;
+      const px = cx + x3 * R, py = cy + y2 * R, s0 = 3.1, rx = s0 * z3, rot = `rotate(${(Math.atan2(y2, x3) * 180 / Math.PI).toFixed(1)} ${px.toFixed(2)} ${py.toFixed(2)})`;
+      add({ cx: px.toFixed(2), cy: py.toFixed(2), rx: rx.toFixed(2), ry: s0, transform: rot, fill: "rgba(128,138,130,.20)" });
+      add({ cx: (px + 0.7).toFixed(2), cy: (py + 0.8).toFixed(2), rx: (rx * 0.62).toFixed(2), ry: (s0 * 0.62).toFixed(2), transform: rot, fill: "rgba(255,255,255,.55)" });
     }
     g.appendChild(frag);
   })();
 
-  // Driver: it comes in and addresses the ball on hover. On click there's no drawn-out swing:
-  // the club is simply in its follow-through, with a motion streak, and the ball is gone.
+  // Click the ball: it launches straight up, then LinkedIn opens and the ball re-tees.
   (() => {
     const link = document.getElementById("ballLink"); if (!link) return;
-    const ball = document.getElementById("ball"), tee = document.getElementById("teeG"), shadow = document.getElementById("ballShadow"), swoosh = document.getElementById("swoosh");
+    const ball = document.getElementById("ball"), tee = document.getElementById("teeG"), shadow = document.getElementById("ballShadow");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let busy = false;
     link.addEventListener("click", e => {
       if (reduce || !ball.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;   // normal link behavior
       e.preventDefault(); if (busy) return; busy = true;
       const url = link.href;
-      link.classList.add("hit");
-      swoosh.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480, easing: "ease-out" });
       ball.animate([
-        { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
-        { transform: "translate(-170px,-310px) scale(.45) rotate(-540deg)", opacity: 1, offset: 0.45 },
-        { transform: "translate(-270px,-650px) scale(.12) rotate(-1080deg)", opacity: 0 }
-      ], { duration: 900, easing: "cubic-bezier(.12,.75,.3,1)", fill: "forwards" });
-      shadow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
-      tee.animate([{ transform: "rotate(0)" }, { transform: "rotate(-26deg) translate(-4px,2px)" }], { duration: 380, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "forwards" });
-      for (let i = 0; i < 7; i++) {             // a little turf at impact
-        const d = document.createElement("span"); d.className = "puff";
-        d.style.left = "88px"; d.style.top = "88px"; d.style.background = i % 3 ? "#8cc76a" : "#5a3d22";
-        link.appendChild(d);
-        const ang = (-160 + Math.random() * 70) * Math.PI / 180, dist = 26 + Math.random() * 38;
-        d.animate([{ opacity: 1, transform: "translate(0,0)" }, { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.4)` }], { duration: 520, easing: "ease-out" }).onfinish = () => d.remove();
-      }
+        { transform: "translateY(0) scale(1)", opacity: 1 },
+        { transform: "translateY(8px) scale(1.04,.94)", opacity: 1, offset: 0.12 },
+        { transform: "translateY(-380px) scale(.55)", opacity: 1, offset: 0.6 },
+        { transform: "translateY(-760px) scale(.2)", opacity: 0 }
+      ], { duration: 900, easing: "cubic-bezier(.3,.1,.3,1)", fill: "forwards" });
+      shadow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, delay: 100, fill: "forwards" });
+      tee.animate([{ transform: "rotate(0)" }, { transform: "rotate(-5deg)" }, { transform: "rotate(3deg)" }, { transform: "rotate(0)" }], { duration: 450, delay: 110, easing: "ease-out" });
       setTimeout(() => { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; }, 750);
-      setTimeout(() => {                         // tee it back up
-        [ball, shadow, tee].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-        link.classList.remove("hit");
-        ball.animate([{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
+      setTimeout(() => {
+        [ball, shadow].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+        ball.animate([{ opacity: 0, transform: "translateY(-16px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
         busy = false;
-      }, 1700);
+      }, 1600);
     });
   })();
   // Scale the fixed-size card so it always fits the window on desktop

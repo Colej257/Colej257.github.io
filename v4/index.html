@@ -33,18 +33,18 @@
 html, body { margin: 0; height: 100%; }
 body {
   min-height: 100%;
-  background-color: #4d8a3a;
+  background-color: #4f8f3f;
   background-image:
-    radial-gradient(ellipse 120% 90% at 50% 38%, transparent 45%, rgba(8,30,8,.55) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .86  0 0 0 0 .42  0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04  0 0 0 0 .18  0 0 0 0 .03  0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23d)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .25  0 0 0 0 .05  0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23m)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(108deg, rgba(255,255,230,.07) 0 70px, rgba(255,255,230,.0) 110px 150px, rgba(0,30,0,.08) 190px 260px, rgba(0,30,0,0) 300px 320px),
-    linear-gradient(160deg, #6aa654 0%, #548f40 45%, #3f7731 100%);
+    radial-gradient(ellipse 110% 85% at 50% 40%, rgba(255,255,220,.10), transparent 55%, rgba(10,40,12,.28) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .3  0 0 0 0 .08  0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(135deg, rgba(255,255,235,.055) 0 120px, transparent 120px 240px),
+    repeating-linear-gradient(45deg, rgba(10,50,10,.05) 0 120px, transparent 120px 240px),
+    linear-gradient(170deg, #5c9c4a, #4a8a3a);
   background-attachment: fixed;
   font-family: var(--print);
   color: var(--ink);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 a { color: inherit; }
 button { font: inherit; }
@@ -64,10 +64,13 @@ button { font: inherit; }
 .ball-link { position: fixed; right: max(14vw, 170px); bottom: 8vh; z-index: 2; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
 .ball-link svg { overflow: visible; }
 .ball-link .ball { transform-box: view-box; transform-origin: 55px 52px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
-.ball-link:hover .ball { transform: translateY(-4px); }
 .ball-link .tee-g { transform-box: view-box; transform-origin: 55px 140px; }
-.club { position: absolute; left: 77px; top: -114px; width: 65px; height: 200px; overflow: visible; pointer-events: none; opacity: 0; transform-origin: 24.5px 0; filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
-.ball-link.swinging { pointer-events: none; }
+.club { position: absolute; left: 77px; top: -114px; width: 65px; height: 200px; overflow: visible; pointer-events: none; transform-origin: 24.5px 0;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.35)); opacity: 0; transform: translate(60px,-36px) rotate(-16deg);
+  transition: transform .5s cubic-bezier(.2,.9,.3,1.12), opacity .22s ease-out; }
+.ball-link:hover .club, .ball-link:focus-visible .club { opacity: 1; transform: none; }
+.ball-link.hit .club { opacity: 1; transform: rotate(74deg); transition: transform .08s linear; }
+.swoosh { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; opacity: 0; }
 .puff { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #7fbf5e; pointer-events: none; opacity: 0; }
 .ball-link .tag { margin-top: 2px; font-family: var(--print); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); background: var(--paper); padding: 3px 9px; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,.35); transform: rotate(-3deg); }
 .pencil { left: 6vw; top: 14vh; transform: rotate(-28deg); }
@@ -83,19 +86,17 @@ button { font: inherit; }
 .flip { transition: transform .32s ease-in; transform-style: preserve-3d; cursor: pointer; }
 .panel {
   background-color: var(--paper);
-  border-radius: 4px;
+  border-radius: 5px;
   box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.6),
-    inset 0 0 38px rgba(150,135,90,.16),
-    0 1px 1px rgba(0,0,0,.12),
-    0 22px 38px -8px rgba(10,35,10,.55),
-    0 6px 12px rgba(10,35,10,.25);
+    inset 0 0 0 1px rgba(255,255,255,.7),
+    0 1px 0 #d9d5c2,
+    0 2px 3px rgba(10,35,10,.28),
+    0 26px 44px -14px rgba(10,35,10,.5);
   padding: clamp(18px, 3.4vw, 34px);
   position: relative;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .35' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .28 -.08'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 60%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E"),
+    linear-gradient(175deg, #fffefa, #f7f5ea);
 }
 .panel::after { /* printed double rule, like a real club card */
   content: ""; position: absolute; inset: 9px; border-radius: 2px; pointer-events: none;
@@ -180,23 +181,20 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
 .tee-key .ring { position: absolute; left: -7px; right: -9px; top: -5px; bottom: -6px; border: 1.6px solid var(--pencil); border-radius: 50%; transform: rotate(-6deg); opacity: .8; }
 .rules { margin-top: 8px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .03em; }
 .rules b { color: var(--ink); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; margin-right: 4px; }
-.smudge { position: absolute; width: 90px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(70,70,75,.10), transparent 70%); pointer-events: none; transform: rotate(-8deg); }
+.smudge { display: none; position: absolute; width: 90px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(70,70,75,.10), transparent 70%); pointer-events: none; transform: rotate(-8deg); }
 /* Controls */
 .controls {
   position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; justify-content: center;
-  padding: 8px 10px; border-radius: 14px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23l)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #2f4a33, #1f3423);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.35);
-  outline: 1px dashed rgba(232,222,190,.45); outline-offset: -5px;
+  padding: 7px 9px; border-radius: 999px;
+  background: linear-gradient(180deg, #264a31, #1c3925);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 0 rgba(0,0,0,.4), 0 10px 20px -6px rgba(0,0,0,.45);
 }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .tabs button {
-  border: 0; cursor: pointer; padding: 6px 14px 5px; border-radius: 3px;
+  border: 0; cursor: pointer; padding: 6px 15px 5px; border-radius: 999px;
   font-family: var(--print); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12.5px;
   color: var(--ink); background: var(--paper);
-  box-shadow: 0 2px 0 #c9c2a6, 0 3px 6px rgba(0,0,0,.35);
+  box-shadow: 0 1px 0 #cfc9b0, 0 2px 4px rgba(0,0,0,.3);
   transition: transform .15s, box-shadow .15s, background .15s;
 }
 .tabs button:hover { transform: translateY(-1px); }
@@ -269,6 +267,14 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   <ellipse cx="13" cy="5" rx="11" ry="3" fill="#f6e2b8" stroke="#8d6d3c" stroke-width=".6"/>
 </svg>
 <a class="ball-link" id="ballLink" href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener" aria-label="Cole's LinkedIn">
+  <svg class="swoosh" id="swoosh" aria-hidden="true">
+    <defs>
+      <linearGradient id="swG" gradientUnits="userSpaceOnUse" x1="112" y1="78" x2="-70" y2="-45"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+      <filter id="swB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    </defs>
+    <path d="M 112 78 A 192 192 0 0 1 -72 -46" fill="none" stroke="url(#swG)" stroke-width="20" stroke-linecap="round" filter="url(#swB)"/>
+    <path d="M 112 78 A 192 192 0 0 1 -72 -46" fill="none" stroke="url(#swG)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
   <svg class="club" id="club" viewBox="0 0 80 245" aria-hidden="true">
     <defs>
       <linearGradient id="shaft" x1="0" x2="1"><stop offset="0" stop-color="#7d8288"/><stop offset=".45" stop-color="#eef1f4"/><stop offset="1" stop-color="#6b7076"/></linearGradient>
@@ -559,51 +565,40 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
     g.appendChild(frag);
   })();
 
-  // Driver swing: click the ball, the club swings through, the ball launches, then LinkedIn opens.
+  // Driver: it comes in and addresses the ball on hover. On click there's no drawn-out swing:
+  // the club is simply in its follow-through, with a motion streak, and the ball is gone.
   (() => {
     const link = document.getElementById("ballLink"); if (!link) return;
-    const club = document.getElementById("club"), ball = document.getElementById("ball"), tee = document.getElementById("teeG"), shadow = document.getElementById("ballShadow");
+    const ball = document.getElementById("ball"), tee = document.getElementById("teeG"), shadow = document.getElementById("ballShadow"), swoosh = document.getElementById("swoosh");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let busy = false;
     link.addEventListener("click", e => {
-      if (reduce || !club.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;   // normal link behavior
-      e.preventDefault(); if (busy) return; busy = true; link.classList.add("swinging");
+      if (reduce || !ball.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;   // normal link behavior
+      e.preventDefault(); if (busy) return; busy = true;
       const url = link.href;
-      // backswing → downswing → impact (≈62%) → follow-through
-      club.animate([
-        { opacity: 0, transform: "rotate(-55deg)" },
-        { opacity: 1, transform: "rotate(-62deg)", offset: 0.18 },
-        { opacity: 1, transform: "rotate(-68deg)", offset: 0.3, easing: "cubic-bezier(.55,0,.9,.4)" },
-        { opacity: 1, transform: "rotate(0deg)", offset: 0.62, easing: "cubic-bezier(.2,.6,.4,1)" },
-        { opacity: 1, transform: "rotate(85deg)", offset: 0.85 },
-        { opacity: 0, transform: "rotate(95deg)" }
-      ], { duration: 1000, fill: "forwards" });
-      setTimeout(() => {
-        // the hit: ball launches up and away, spinning and shrinking as it flies
-        ball.animate([
-          { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
-          { transform: "translate(-160px,-300px) scale(.45) rotate(-540deg)", opacity: 1, offset: 0.45 },
-          { transform: "translate(-260px,-640px) scale(.12) rotate(-1080deg)", opacity: 0 }
-        ], { duration: 950, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" });
-        shadow.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.4)" }], { duration: 400, fill: "forwards" });
-        tee.animate([{ transform: "rotate(0)" }, { transform: "rotate(-28deg) translate(-4px,2px)" }, { transform: "rotate(-22deg) translate(-4px,2px)" }], { duration: 500, easing: "ease-out", fill: "forwards" });
-        for (let i = 0; i < 9; i++) {           // grass and turf kicked up at impact
-          const d = document.createElement("span"); d.className = "puff";
-          d.style.left = "88px"; d.style.top = "86px"; d.style.background = i % 3 ? "#7fbf5e" : "#5a3d22";
-          link.appendChild(d);
-          const ang = (-150 + Math.random() * 80) * Math.PI / 180, dist = 30 + Math.random() * 40;
-          d.animate([{ opacity: 1, transform: "translate(0,0) scale(1)" }, { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.4)` }], { duration: 600, easing: "ease-out" }).onfinish = () => d.remove();
-        }
-      }, 620);
-      setTimeout(() => {                         // open while the click still counts as a user action
-        const w = window.open(url, "_blank");
-        if (w) w.opener = null; else location.href = url;
-      }, 1150);
-      setTimeout(() => {                         // tee it back up for next time
-        [club, ball, shadow, tee].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-        ball.animate([{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
-        link.classList.remove("swinging"); busy = false;
-      }, 1900);
+      link.classList.add("hit");
+      swoosh.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480, easing: "ease-out" });
+      ball.animate([
+        { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
+        { transform: "translate(-170px,-310px) scale(.45) rotate(-540deg)", opacity: 1, offset: 0.45 },
+        { transform: "translate(-270px,-650px) scale(.12) rotate(-1080deg)", opacity: 0 }
+      ], { duration: 900, easing: "cubic-bezier(.12,.75,.3,1)", fill: "forwards" });
+      shadow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+      tee.animate([{ transform: "rotate(0)" }, { transform: "rotate(-26deg) translate(-4px,2px)" }], { duration: 380, easing: "cubic-bezier(.2,1.4,.4,1)", fill: "forwards" });
+      for (let i = 0; i < 7; i++) {             // a little turf at impact
+        const d = document.createElement("span"); d.className = "puff";
+        d.style.left = "88px"; d.style.top = "88px"; d.style.background = i % 3 ? "#8cc76a" : "#5a3d22";
+        link.appendChild(d);
+        const ang = (-160 + Math.random() * 70) * Math.PI / 180, dist = 26 + Math.random() * 38;
+        d.animate([{ opacity: 1, transform: "translate(0,0)" }, { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.4)` }], { duration: 520, easing: "ease-out" }).onfinish = () => d.remove();
+      }
+      setTimeout(() => { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; }, 750);
+      setTimeout(() => {                         // tee it back up
+        [ball, shadow, tee].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+        link.classList.remove("hit");
+        ball.animate([{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
+        busy = false;
+      }, 1700);
     });
   })();
   // Scale the fixed-size card so it always fits the window on desktop

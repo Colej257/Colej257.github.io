@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cole Johnson</title>
+<meta name="description" content="Cole Johnson: Northeastern finance student building with AI and blockchain.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23101828%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3ECJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column. A stock-quote card for "$COLE" up top, then Now / Built / Learning. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #101828;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --up: #12a150;
+  --up-soft: rgba(18,161,80,.12);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0b0f17; --surface:#111722; --ink:#eef1f6; --muted:#8a94a6; --line:#1f2836; --up:#3ddc84; --up-soft:rgba(61,220,132,.14); color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--up); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 880px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: flex; flex-direction: column; gap: 56px;
+}
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.brand b { color: var(--ink); }
+.top nav { display: flex; gap: 20px; font-size: 14px; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--ink); }
+
+/* Quote card */
+.quote { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+.qhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.ticker { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.ticker .sym { color: var(--ink); font-weight: 600; background: var(--bg); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; }
+.live { display: inline-flex; align-items: center; gap: 6px; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 4px var(--up-soft); }
+h1 { font-family: var(--font-display); font-size: clamp(34px, 6vw, 52px); line-height: 1.02; letter-spacing: -0.035em; margin: 10px 0 0; }
+.tagline { color: var(--muted); margin: 8px 0 0; max-width: 46ch; }
+.price { text-align: right; }
+.price .big { font-family: var(--font-display); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.price .chg { font-family: var(--font-mono); font-size: 13px; color: var(--up); margin-top: 6px; }
+.price .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
+.ranges { display: flex; gap: 4px; }
+.ranges button { font-family: var(--font-mono); font-size: 12px; border: 0; background: none; color: var(--muted); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.ranges button[aria-pressed="true"] { background: var(--up-soft); color: var(--up); font-weight: 600; }
+.tip {
+  position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 14px));
+  background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+  opacity: 0; transition: opacity .12s;
+}
+.tip b { display: block; font-family: var(--font-mono); font-size: 11px; opacity: .7; font-weight: 500; }
+.tip.on { opacity: 1; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.stat { padding: 16px 16px 0 0; }
+.stat + .stat { padding-left: 16px; border-left: 1px solid var(--line); }
+.stat .k { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.stat .v { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* Now / Built / Learning */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.col h2 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.col h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink); }
+.col:first-child h2::before { background: var(--up); }
+.col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.col li b { display: block; font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.col li span { font-size: 14px; color: var(--muted); }
+
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
+footer .links { display: flex; gap: 20px; }
+footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+footer a:hover { border-color: var(--ink); }
+
+@media (max-width: 720px) {
+  .quote { padding: 20px; }
+  .price { text-align: left; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .chart svg { height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>colerjohnson</b>.com</div>
+    <nav aria-label="Main">
+      <a href="#now">Now</a>
+      <a href="#built">Built</a>
+      <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <section class="quote" aria-label="Cole Johnson at a glance">
+    <div class="qhead">
+      <div>
+        <div class="ticker"><span class="sym">$COLE</span><span>Boston, MA</span><span class="live">Open to opportunities</span></div>
+        <h1>Cole Johnson</h1>
+        <p class="tagline">Finance student at Northeastern. I build with AI and dig into blockchain data.</p>
+      </div>
+      <div class="price">
+        <div class="big">3.90</div>
+        <div class="chg">▲ Finance + AI minor</div>
+        <div class="lbl">GPA · Northeastern '29</div>
+      </div>
+    </div>
+
+    <div class="chart">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="brand">Career chart</span>
+        <div class="ranges" role="group" aria-label="Time range">
+          <button type="button" data-range="1y" aria-pressed="false">1Y</button>
+          <button type="button" data-range="all" aria-pressed="true">ALL</button>
+        </div>
+      </div>
+      <svg id="chart" role="img" aria-label="Career timeline from 2024 to now"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Products shipped</div><div class="v">4</div></div>
+      <div class="stat"><div class="k">BTC ATMs mapped</div><div class="v">50+</div></div>
+      <div class="stat"><div class="k">Models</div><div class="v">DCF · LBO</div></div>
+      <div class="stat"><div class="k">Internships</div><div class="v">3</div></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="col" id="now">
+      <h2>Now</h2>
+      <ul>
+        <li><b>Pitching Nebius (NBIS)</b><span>Building the valuation and thesis with the AI Northeastern investment team.</span></li>
+        <li><b>Writing for GRC</b><span>Research articles on sustainability and social change.</span></li>
+        <li><b>Blockchain Club</b><span>Comparing cold-storage setups for securing crypto.</span></li>
+      </ul>
+    </div>
+    <div class="col" id="built">
+      <h2>Built</h2>
+      <ul>
+        <li><b>An AI platform at Haven256</b><span>Took it to production in 12 weeks: a document Q&amp;A tool, contract and regulatory feeds, and a competitive intel engine.</span></li>
+        <li><b>A crypto forensics model</b><span>Flags suspicious Bitcoin ATM activity from on-chain data, after mapping 50+ ATMs by hand.</span></li>
+        <li><b>A PE deal case at BBH</b><span>Comps, DCF and LBO with a four-person team, pitched to BBH professionals.</span></li>
+      </ul>
+    </div>
+    <div class="col" id="learning">
+      <h2>Learning</h2>
+      <ul>
+        <li><b>AI, formally</b><span>Minor in Interdisciplinary AI alongside a finance concentration.</span></li>
+        <li><b>Shipping with Claude Code</b><span>Turning research workflows into tools the team actually uses.</span></li>
+        <li><b>Saxophone</b><span>Plus soccer, golf, skiing, and too many Boston sports games.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Cole Johnson</span>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="../">Full experience</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  // Milestones on the career chart. "level" is just the shape of the line, not a real number.
+  const events = [
+    { d: "2024-04", t: "Country Club of New Canaan", s: "Bag room and tournament ops", level: 1.0 },
+    { d: "2025-06", t: "Weston High School", s: "Graduated · Varsity soccer captain", level: 2.0 },
+    { d: "2025-07", t: "HashWorks Industries", s: "Crypto analysis intern", level: 2.9 },
+    { d: "2025-09", t: "Northeastern University", s: "Finance + AI minor · Blockchain Club", level: 3.5 },
+    { d: "2026-05", t: "Brown Brothers Harriman", s: "Capital Partners Bridge Program", level: 4.6 },
+    { d: "2026-07", t: "Haven256", s: "AI/Blockchain intern · 4 products shipped", level: 5.8 },
+    { d: "2026-09", t: "AI Northeastern + GRC", s: "Investment team · Insights researcher", level: 6.6 },
+    { d: "2026-11", t: "Today", s: "Pitching NBIS", level: 7.3 }
+  ].map(e => ({ ...e, x: new Date(e.d + "-15").getTime() }));
+
+  const svg = document.getElementById("chart");
+  const tip = document.getElementById("tip");
+  const NS = "http://www.w3.org/2000/svg";
+  let range = "all";
+
+  function el(name, attrs) { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; }
+
+  function draw() {
+    const W = svg.clientWidth || 800, H = svg.clientHeight || 220, padT = 16, padB = 28, padX = 8;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    const pts = range === "1y" ? events.filter(e => e.x >= new Date("2025-11-01").getTime()) : events;
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.level);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys) - 0.4, y1 = Math.max(...ys) + 0.4;
+    const X = v => padX + (v - x0) / (x1 - x0) * (W - padX * 2);
+    const Y = v => padT + (1 - (v - y0) / (y1 - y0)) * (H - padT - padB);
+
+    const css = getComputedStyle(document.documentElement);
+    const up = css.getPropertyValue("--up").trim(), line = css.getPropertyValue("--line").trim(), muted = css.getPropertyValue("--muted").trim(), surface = css.getPropertyValue("--surface").trim();
+
+    // grid
+    for (let i = 0; i < 4; i++) {
+      const y = padT + i * (H - padT - padB) / 3;
+      svg.appendChild(el("line", { x1: 0, x2: W, y1: y, y2: y, stroke: line, "stroke-width": 1, "stroke-dasharray": "2 4" }));
+    }
+    // gradient + area
+    const defs = el("defs", {});
+    const g = el("linearGradient", { id: "fill", x1: 0, y1: 0, x2: 0, y2: 1 });
+    g.appendChild(el("stop", { offset: "0%", "stop-color": up, "stop-opacity": 0.22 }));
+    g.appendChild(el("stop", { offset: "100%", "stop-color": up, "stop-opacity": 0 }));
+    defs.appendChild(g); svg.appendChild(defs);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.level).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", { d: `${d} L${X(pts.at(-1).x)},${H - padB} L${X(pts[0].x)},${H - padB} Z`, fill: "url(#fill)" }));
+    svg.appendChild(el("path", { d, fill: "none", stroke: up, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+    // year labels
+    const years = [...new Set(pts.map(p => new Date(p.x).getFullYear()))];
+    years.forEach(yr => {
+      const jan = new Date(`${yr}-01-01`).getTime(), xv = Math.max(x0, jan);
+      const tx = el("text", { x: X(xv), y: H - 6, fill: muted, "font-size": 11, "font-family": "JetBrains Mono, monospace", "text-anchor": xv === x0 ? "start" : "middle" });
+      tx.textContent = yr; svg.appendChild(tx);
+    });
+
+    // points
+    pts.forEach((p, i) => {
+      const cx = X(p.x), cy = Y(p.level), last = i === pts.length - 1;
+      if (last) svg.appendChild(el("circle", { cx, cy, r: 9, fill: up, opacity: 0.18 }));
+      svg.appendChild(el("circle", { cx, cy, r: last ? 5 : 4, fill: last ? up : surface, stroke: up, "stroke-width": 2 }));
+      const hit = el("circle", { cx, cy, r: 16, fill: "transparent", tabindex: 0, role: "button", "aria-label": `${p.t}: ${p.s}` });
+      hit.style.cursor = "pointer";
+      const show = () => {
+        tip.innerHTML = `<b>${new Date(p.x).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</b>${p.t}<br><span style="opacity:.75">${p.s}</span>`;
+        const r = svg.getBoundingClientRect(), s = r.width / W;
+        let left = cx * s; left = Math.min(Math.max(left, 110), r.width - 110);
+        tip.style.left = left + "px"; tip.style.top = (svg.offsetTop + cy * s) + "px"; tip.classList.add("on");
+      };
+      const hide = () => tip.classList.remove("on");
+      hit.addEventListener("mouseenter", show); hit.addEventListener("focus", show);
+      hit.addEventListener("mouseleave", hide); hit.addEventListener("blur", hide);
+      hit.addEventListener("click", show);
+      svg.appendChild(hit);
+    });
+  }
+
+  document.querySelectorAll(".ranges button").forEach(b => b.addEventListener("click", () => {
+    range = b.dataset.range;
+    document.querySelectorAll(".ranges button").forEach(o => o.setAttribute("aria-pressed", o === b));
+    tip.classList.remove("on"); draw();
+  }));
+  window.addEventListener("resize", draw);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+  draw();
+})();
+</script>
+</body>
+</html>

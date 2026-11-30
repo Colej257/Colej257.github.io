@@ -165,8 +165,38 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   .cover, .two { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .holes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .attest { grid-template-columns: minmax(0, 1fr); }
-  .card { transform: none; }
+  .card { transform: none !important; }
   .prop, .ball-link { display: none; }
+}
+
+/* Desktop: every panel is the same fixed size, and the whole card scales to fit the window */
+@media (min-width: 761px) {
+  .stage { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding-block: 20px; gap: 16px; justify-content: center; }
+  .card { width: 880px; flex: none; transform-origin: center center; }
+  .panel { height: 560px; overflow: hidden; }
+  .cover { min-height: 0; height: 100%; }
+  table.sc td { padding: 6px 10px; }
+  table.sc .co { font-size: 16px; }
+  table.sc .ro { font-size: 13px; }
+  table.sc td.score .hand { font-size: 18px; line-height: 1.1; }
+  table.sc tr.out .hand { font-size: 18px; }
+  .sc-head { margin-bottom: 8px; }
+  .sc-head h2, .map-head h2 { font-size: 26px; }
+  .attest { margin-top: 10px; }
+  .attest .hand { font-size: 20px; }
+  .notes p { font-size: 19px; line-height: 30px; }
+  .notes { background: repeating-linear-gradient(transparent 0 29px, var(--rule) 29px 30px); }
+  .members li { padding: 6px 0; }
+  .holes { gap: 10px; }
+  .hole { padding: 6px 8px 8px; }
+  .hole svg { height: 122px; }
+}
+/* Phones: card flows naturally, controls stay pinned to the bottom of the screen */
+@media (max-width: 760px) {
+  .stage { justify-content: flex-start; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  .controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(40,80,40,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .tabs button { padding: 6px 10px; font-size: 12px; }
+  .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .flip, .ball-link { transition: none; } }
 </style>
@@ -398,6 +428,18 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   });
   const slug = n => n.toLowerCase().replace(/\s+/g, "-");
   const fromHash = () => { const k = panels.findIndex(p => slug(p.dataset.name) === location.hash.slice(1)); return k < 0 ? 0 : k; };
+  // Scale the fixed-size card so it always fits the window on desktop
+  const card = document.querySelector(".card");
+  function fit() {
+    if (innerWidth <= 760) { card.style.transform = ""; return; }
+    const ctrl = document.querySelector(".controls").offsetHeight + document.querySelector(".hint").offsetHeight + 16 * 2 + 40;
+    const sc = Math.min(1, (innerWidth - 40) / 880, (innerHeight - ctrl) / 560);
+    card.style.transform = `rotate(-1.2deg) scale(${sc.toFixed(3)})`;
+    card.style.margin = `${(560 * (sc - 1) / 2).toFixed(1)}px ${(880 * (sc - 1) / 2).toFixed(1)}px`;
+  }
+  addEventListener("resize", fit);
+  document.fonts?.ready.then(fit);
+  fit();
   show(fromHash());
   window.addEventListener("hashchange", () => go(fromHash()));
 })();

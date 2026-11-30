@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cole Johnson</title>
+<meta name="description" content="Cole Johnson: Northeastern finance student building with AI and blockchain.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%231d4d36%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Georgia%22 font-weight=%22700%22 font-size=%2224%22 fill=%22white%22 text-anchor=%22middle%22%3ECJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a members' scorecard. Clubhouse header, a drawn course map, then the card itself, the bag, the leaderboard, and recent rounds. */
+:root {
+  --bg: #f2f5f1;
+  --card: #ffffff;
+  --ink: #142019;
+  --muted: #5d6b62;
+  --line: #d6dfd5;
+  --green: #1d4d36;
+  --fairway: #8fbf7a;
+  --rough: #dce9d4;
+  --flag: #c8372d;
+  --sand: #e8dcbc;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0c1410; --card:#121c17; --ink:#e9efe8; --muted:#94a59a; --line:#24332b; --green:#5fae84; --fairway:#3f7a52; --rough:#18281f; --flag:#ff6b5e; --sand:#5a5038; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 920px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 64px;
+  display: flex; flex-direction: column; gap: 56px;
+}
+
+/* Clubhouse header */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--ink); }
+.crest { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.crest i { width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--bg); display: grid; place-items: center; font-style: normal; font-family: var(--font-display); font-size: 13px; letter-spacing: 0; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+.hero .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 0; }
+h1 { font-family: var(--font-display); font-size: clamp(44px, 8vw, 76px); line-height: .98; letter-spacing: -0.02em; margin: 10px 0 14px; }
+.hero p { margin: 0; color: var(--muted); max-width: 46ch; font-size: 17px; }
+.handicap { border: 2px solid var(--green); border-radius: 14px; padding: 14px 20px; text-align: center; min-width: 150px; }
+.handicap .k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.handicap .v { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--green); line-height: 1.1; }
+.handicap .s { font-size: 12px; color: var(--muted); }
+
+/* Course map */
+.course { background: var(--rough); border-radius: 20px; padding: 18px 18px 8px; overflow-x: auto; }
+.course svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.course g > g > text:not(:first-of-type) { paint-order: stroke; stroke: var(--rough); stroke-width: 5px; stroke-linejoin: round; }
+.course .cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 4px 6px; }
+
+/* Section titles */
+.sec h2 { font-family: var(--font-display); font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sec .sub { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; margin: 0 0 18px; text-transform: uppercase; }
+
+/* Scorecard */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+.card table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.card th { background: var(--green); color: var(--bg); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-align: left; padding: 10px 14px; }
+.card td { padding: 16px 14px; border-top: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+.card .hole { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--green); width: 56px; text-align: center; }
+.card .yd { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.card .co b { display: block; font-size: 16px; font-weight: 600; }
+.card .co em { font-style: normal; color: var(--muted); font-size: 13px; }
+.card .co p { margin: 6px 0 0; color: var(--muted); max-width: 46ch; }
+.card .res { white-space: nowrap; }
+.score { display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--rough); color: var(--green); }
+.score.birdie { border: 2px solid var(--green); background: none; border-radius: 50%; padding: 3px 8px; }
+tr.now td { background: color-mix(in srgb, var(--rough) 45%, transparent); }
+tr.total td { background: var(--rough); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+/* The bag */
+.bag { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.club { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.club .k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.club b { font-size: 16px; }
+.club span { font-size: 13px; color: var(--muted); }
+
+/* Leaderboard */
+.board { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.lrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); }
+.lrow:first-child { border-top: 0; }
+.pos { font-family: var(--font-mono); font-weight: 600; color: var(--muted); }
+.lrow b { display: block; font-size: 15px; }
+.lrow span { font-size: 13px; color: var(--muted); }
+.thru { font-family: var(--font-mono); font-size: 12px; color: var(--green); white-space: nowrap; }
+
+/* Recent rounds */
+.rounds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rounds li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 16px 18px; }
+.rounds .when { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.rounds b { display: block; margin-top: 4px; }
+.rounds span { font-size: 14px; color: var(--muted); }
+
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
+footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); margin-left: 18px; }
+footer a:first-child { margin-left: 0; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .handicap { justify-self: start; }
+  .bag, .rounds { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="crest"><i>CJ</i>colerjohnson.com</div>
+    <nav aria-label="Main">
+      <a href="#scorecard">Scorecard</a>
+      <a href="#leaderboard">Activities</a>
+      <a href="#rounds">Recent</a>
+      <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Northeastern '29 · Boston, MA</p>
+      <h1>Cole Johnson</h1>
+      <p>Finance student at Northeastern. I build with AI, dig into blockchain data, and spent two seasons in a country club bag room.</p>
+    </div>
+    <div class="handicap" aria-label="GPA 3.9">
+      <div class="k">Course rating</div>
+      <div class="v">3.9</div>
+      <div class="s">GPA · Finance + AI minor</div>
+    </div>
+  </section>
+
+  <section class="course" aria-label="Course map of Cole's experience">
+    <div class="cap">The course so far · 5 holes played</div>
+    <svg viewBox="0 0 880 230" role="img" aria-labelledby="mapt">
+      <title id="mapt">Course map: Country Club 2024, HashWorks 2025, BBH May 2026, Haven256 summer 2026, AI Northeastern now</title>
+      <path d="M40 170 C 140 70, 220 70, 260 140 S 400 200, 450 120 S 560 40, 640 110 S 780 170, 840 70" fill="none" stroke="var(--fairway)" stroke-width="46" stroke-linecap="round"/>
+      <path d="M40 170 C 140 70, 220 70, 260 140 S 400 200, 450 120 S 560 40, 640 110 S 780 170, 840 70" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="3 9" opacity=".8"/>
+      <ellipse cx="330" cy="190" rx="34" ry="12" fill="var(--sand)"/>
+      <ellipse cx="560" cy="58" rx="28" ry="10" fill="var(--sand)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">
+        <g transform="translate(40 170)"><circle r="16" fill="var(--green)"/><text y="4" text-anchor="middle" fill="var(--bg)" font-weight="600">1</text><text y="40" x="-18" text-anchor="start">Country Club</text><text y="55" x="-18" text-anchor="start" fill="var(--muted)">2024</text></g>
+        <g transform="translate(232 98)"><line y1="0" y2="-34" stroke="var(--ink)" stroke-width="2"/><path d="M0 -34 L18 -28 L0 -22 Z" fill="var(--flag)"/><circle r="16" fill="var(--green)"/><text y="4" text-anchor="middle" fill="var(--bg)" font-weight="600">2</text><text y="-44" text-anchor="middle">HashWorks</text><text y="34" text-anchor="middle" fill="var(--muted)">Summer 2025</text></g>
+        <g transform="translate(450 120)"><circle r="16" fill="var(--green)"/><text y="4" text-anchor="middle" fill="var(--bg)" font-weight="600">3</text><text y="38" text-anchor="middle">BBH</text><text y="53" text-anchor="middle" fill="var(--muted)">May 2026</text></g>
+        <g transform="translate(640 110)"><circle r="16" fill="var(--green)"/><text y="4" text-anchor="middle" fill="var(--bg)" font-weight="600">4</text><text y="38" text-anchor="middle">Haven256</text><text y="53" text-anchor="middle" fill="var(--muted)">Summer 2026</text></g>
+        <g transform="translate(840 70)"><line y1="0" y2="-40" stroke="var(--ink)" stroke-width="2"/><path d="M0 -40 L20 -33 L0 -26 Z" fill="var(--flag)"/><circle r="16" fill="var(--flag)"/><text y="4" text-anchor="middle" fill="#fff" font-weight="600">5</text><text y="36" text-anchor="end" x="18">AI Northeastern</text><text y="51" text-anchor="end" x="18" fill="var(--muted)">Now · in play</text></g>
+      </g>
+    </svg>
+  </section>
+
+  <section class="sec" id="scorecard">
+    <h2>Scorecard</h2>
+    <p class="sub">Experience, hole by hole</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Hole</th><th>Dates</th><th>Course</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td class="hole">1</td><td class="yd">Apr 2024 – Jun 2025<br>New Canaan, CT</td><td class="co"><b>Country Club of New Canaan</b><em>Bag Room</em><p>Ran the bag room and range and supported tournament operations.</p></td><td class="res"><span class="score">Par</span></td></tr>
+          <tr><td class="hole">2</td><td class="yd">Jun – Aug 2025<br>Westport, CT</td><td class="co"><b>HashWorks Industries</b><em>Crypto Analysis Intern</em><p>Mapped 50+ Bitcoin ATMs, traced wallet flows with MetaSleuth, and built a model that flags suspicious activity.</p></td><td class="res"><span class="score">50+ ATMs mapped</span></td></tr>
+          <tr><td class="hole">3</td><td class="yd">May 2026<br>New York, NY</td><td class="co"><b>Brown Brothers Harriman</b><em>Capital Partners Bridge Program</em><p>Built comps, a DCF and an LBO on a live private equity case and pitched the deal recommendation.</p></td><td class="res"><span class="score">DCF · LBO · Comps</span></td></tr>
+          <tr><td class="hole">4</td><td class="yd">May – Sep 2026<br>Westport, CT</td><td class="co"><b>Haven256</b><em>AI/Blockchain Intern</em><p>Took an internal AI platform to production in 12 weeks, shipped four products, and presented it to the Managing Partners.</p></td><td class="res"><span class="score birdie">Birdie</span><br><span class="yd">4 products shipped</span></td></tr>
+          <tr class="now"><td class="hole">5</td><td class="yd">Sep 2026 – now<br>Boston, MA</td><td class="co"><b>AI Northeastern Investment Teams</b><em>Investment Team Member</em><p>Research companies and build investment theses with a team, using AI tools and shared research models.</p></td><td class="res"><span class="score">In play</span></td></tr>
+          <tr class="total"><td></td><td colspan="2">Front 5 · 3 internships · 4 products shipped</td><td>Thru 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>In the bag</h2>
+    <p class="sub">Tools I reach for</p>
+    <div class="bag">
+      <div class="club"><span class="k">Driver</span><b>Excel modeling</b><span>DCF, LBO and comps</span></div>
+      <div class="club"><span class="k">Irons</span><b>Claude Code + GitHub</b><span>Shipping real tools, PR by PR</span></div>
+      <div class="club"><span class="k">Wedge</span><b>Postgres + embeddings</b><span>Search over documents and data</span></div>
+      <div class="club"><span class="k">Hybrid</span><b>MetaSleuth</b><span>Tracing on-chain flows</span></div>
+      <div class="club"><span class="k">Putter</span><b>The pitch</b><span>Presenting to partners and PE pros</span></div>
+      <div class="club"><span class="k">Range finder</span><b>Research</b><span>Filings, data and expert sources</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="sub">Activities &amp; societies</p>
+    <div class="board">
+      <div class="lrow"><span class="pos">T1</span><div><b>AI Northeastern Investment Teams</b><span>Investment Team Member · stock pitches</span></div><span class="thru">Since Sep 2026</span></div>
+      <div class="lrow"><span class="pos">T1</span><div><b>Global Research &amp; Consulting Group</b><span>Junior Insights Researcher · articles</span></div><span class="thru">Since Sep 2026</span></div>
+      <div class="lrow"><span class="pos">3</span><div><b>Northeastern Blockchain Club</b><span>Member · crypto custody research</span></div><span class="thru">Since Sep 2025</span></div>
+      <div class="lrow"><span class="pos">4</span><div><b>Pi Kappa Phi</b><span>Fraternity brother</span></div><span class="thru">Active</span></div>
+      <div class="lrow"><span class="pos">5</span><div><b>B+</b><span>Captain</span></div><span class="thru">Captain</span></div>
+      <div class="lrow"><span class="pos">6</span><div><b>Weston High School Soccer</b><span>Varsity captain</span></div><span class="thru">Alumni</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rounds">
+    <h2>Recent rounds</h2>
+    <p class="sub">Newest first</p>
+    <ul class="rounds">
+      <li><span class="when">Nov 2026</span><b>Nebius (NBIS) stock pitch</b><span>Built the valuation, bear/base/bull cases and pitch deck for the AI Northeastern investment team.</span></li>
+      <li><span class="when">Fall 2026</span><b>GRC Insights article</b><span>Researching and writing an article on sustainability for the Global Research and Consulting Group.</span></li>
+      <li><span class="when">Fall 2026</span><b>Crypto cold-storage research</b><span>Comparing hardware and air-gapped wallets for the Northeastern Blockchain Club.</span></li>
+      <li><span class="when">Sep 2026</span><b>Presented to Haven256's Managing Partners</b><span>Walked the firm's leadership through the AI platform our intern team took to production.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>© 2026 Cole Johnson · Off the course: golf, soccer, skiing, saxophone</span>
+    <span><a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a><a href="../v2/">Stock version</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -76,9 +76,8 @@ button { font: inherit; }
   position: relative; z-index: 1;
   width: min(880px, 100%);
   transform: rotate(-1.2deg);
-  transform-style: preserve-3d;
 }
-.flip { transition: transform .32s ease-in; transform-style: preserve-3d; cursor: pointer; }
+.flip { cursor: pointer; perspective: 2400px; perspective-origin: 50% 50%; }
 .panel {
   background-color: var(--paper);
   border-radius: 5px;
@@ -97,10 +96,12 @@ button { font: inherit; }
   content: ""; position: absolute; inset: 9px; border-radius: 2px; pointer-events: none;
   box-shadow: inset 0 0 0 1.6px var(--ink), inset 0 0 0 4px transparent, inset 0 0 0 4.8px rgba(29,82,54,.7);
 }
-.panel::before { /* the fold down the middle of the card */
-  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 14px; transform: translateX(-50%); pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(90,80,50,.07) 45%, rgba(255,255,255,.55) 52%, rgba(90,80,50,.05) 60%, transparent);
+.panel::before { /* the bound edge of the page */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 26px; pointer-events: none; border-radius: 5px 0 0 5px;
+  background: linear-gradient(90deg, rgba(60,50,25,.16), rgba(60,50,25,.05) 30%, transparent);
 }
+.flip { position: relative; }
+.panel.turning { position: absolute; inset: 0; z-index: 3; transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; }
 .fine { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); opacity: .8; pointer-events: none; }
 .panel[hidden] { display: none !important; }
 
@@ -294,7 +295,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
 
 <main class="stage">
   <div class="card">
-    <div class="flip" id="flip" role="region" aria-live="polite" aria-label="Scorecard. Click to flip to the next panel.">
+    <div class="flip" id="flip" role="region" aria-live="polite" aria-label="Scorecard. Click to turn to the next page.">
 
       <!-- 1. Cover -->
       <section class="panel" data-name="Cover">
@@ -338,7 +339,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
             </div>
           </div>
         </div>
-              <div class="fine">Card 1 of 4 · Please repair ball marks and replace divots</div>
+              <div class="fine">Page 1 of 4 · Please repair ball marks and replace divots</div>
       </section>
 
       <!-- 2. Scorecard -->
@@ -366,7 +367,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
             <span class="tee-key"><i style="background:#fff;border:1px solid #999"></i>White</span>
             <span class="tee-key"><i style="background:#c8352b"></i>Red</span></div>
         </div>
-              <div class="fine">Card 2 of 4 · Scores attested on LinkedIn</div>
+              <div class="fine">Page 2 of 4 · Scores attested on LinkedIn</div>
       </section>
 
       <!-- 3. Clubhouse -->
@@ -397,15 +398,15 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
             </div>
           </div>
         </div>
-              <div class="fine">Card 3 of 4 · Members and guests welcome</div>
+              <div class="fine">Page 3 of 4 · Members and guests welcome</div>
       </section>
 
       <!-- 4. Course map (back of the card) -->
       <section class="panel" data-name="Course map" hidden>
         <div class="map-head"><h2>Course map</h2><span class="small">Back of the card · the course so far</span></div>
         <div class="holes" id="holes"></div>
-        <div class="rules"><span><b>Local rules</b>Click the card to flip it.</span><span>Hit the ball on the grass for my LinkedIn.</span><span>Arrow keys work too.</span><span>Play it as it lies.</span></div>
-              <div class="fine">Card 4 of 4 · Back of the card</div>
+        <div class="rules"><span><b>Local rules</b>Click the card to turn the page.</span><span>Hit the ball on the grass for my LinkedIn.</span><span>Arrow keys work too.</span><span>Play it as it lies.</span></div>
+              <div class="fine">Page 4 of 4 · Back of the card</div>
       </section>
     </div>
   </div>
@@ -415,7 +416,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
     <div class="tabs" id="tabs"></div>
     <button class="arrow" id="next" type="button" aria-label="Next panel">→</button>
   </nav>
-  <p class="hint">click the card to flip it ↻</p>
+  <p class="hint">click the card to turn the page</p>
 </main>
 
 <script>
@@ -482,31 +483,34 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   function mark() { [...tabs.children].forEach((b, i) => b.setAttribute("aria-current", i === cur)); }
 
   function show(i) { panels.forEach((p, j) => p.hidden = j !== i); cur = i; mark(); }
-  function go(i) {
+  // Turn the page like a pamphlet: the top page swings open around its left edge and the next page is underneath.
+  function go(i, dir) {
     i = (i + panels.length) % panels.length;
     if (i === cur || busy) return;
-    if (reduce) return show(i);
+    if (reduce || innerWidth <= 760 || !flipEl.animate) return show(i);
+    dir = dir || (i > cur ? 1 : -1);
     busy = true;
-    const dir = i > cur ? 1 : -1;
-    flipEl.style.transition = "transform .28s ease-in";
-    flipEl.style.transform = `rotateY(${90 * dir}deg)`;
-    setTimeout(() => {
-      show(i);
-      flipEl.style.transition = "none";
-      flipEl.style.transform = `rotateY(${-90 * dir}deg)`;
-      flipEl.offsetWidth;
-      flipEl.style.transition = "transform .32s ease-out";
-      flipEl.style.transform = "rotateY(0deg)";
-      setTimeout(() => busy = false, 330);
-    }, 280);
+    const from = panels[cur], to = panels[i];
+    const over = dir > 0 ? from : to, under = dir > 0 ? to : from;
+    under.hidden = false; over.hidden = false;
+    over.classList.add("turning");
+    const open = { transform: "rotateY(-128deg)", filter: "brightness(.72)" }, flat = { transform: "rotateY(0deg)", filter: "brightness(1)" };
+    const shade = under.animate(dir > 0 ? [{ filter: "brightness(.8)" }, { filter: "brightness(1)" }] : [{ filter: "brightness(1)" }, { filter: "brightness(.8)" }], { duration: 720, easing: "ease-in-out" });
+    const a = over.animate(dir > 0 ? [flat, open] : [open, flat], { duration: 720, easing: "cubic-bezier(.45,.05,.3,1)" });
+    cur = i; mark();
+    a.onfinish = () => {
+      over.classList.remove("turning");
+      from.hidden = true; to.hidden = false;
+      busy = false;
+    };
   }
 
-  flipEl.addEventListener("click", e => { if (e.target.closest("a")) return; go(cur + 1); });
-  document.getElementById("next").addEventListener("click", () => go(cur + 1));
-  document.getElementById("prev").addEventListener("click", () => go(cur - 1));
+  flipEl.addEventListener("click", e => { if (e.target.closest("a")) return; go(cur + 1, 1); });
+  document.getElementById("next").addEventListener("click", () => go(cur + 1, 1));
+  document.getElementById("prev").addEventListener("click", () => go(cur - 1, -1));
   document.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") go(cur + 1);
-    if (e.key === "ArrowLeft") go(cur - 1);
+    if (e.key === "ArrowRight") go(cur + 1, 1);
+    if (e.key === "ArrowLeft") go(cur - 1, -1);
   });
   const slug = n => n.toLowerCase().replace(/\s+/g, "-");
   const fromHash = () => { const k = panels.findIndex(p => slug(p.dataset.name) === location.hash.slice(1)); return k < 0 ? 0 : k; };

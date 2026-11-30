@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cole Johnson</title>
+<meta name="description" content="Cole Johnson: Northeastern finance student building with AI and blockchain. Flip through the scorecard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22white%22 stroke=%22%23bbb%22 stroke-width=%222%22/%3E%3Ccircle cx=%2224%22 cy=%2226%22 r=%223%22 fill=%22%23ccc%22/%3E%3Ccircle cx=%2236%22 cy=%2222%22 r=%223%22 fill=%22%23ccc%22/%3E%3Ccircle cx=%2240%22 cy=%2236%22 r=%223%22 fill=%22%23ccc%22/%3E%3Ccircle cx=%2228%22 cy=%2240%22 r=%223%22 fill=%22%23ccc%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Barlow+Condensed:wght@400;500;600;700&family=Shadows+Into+Light&display=swap">
+<style>
+/* A paper golf scorecard lying on a mowed fairway. Four panels you flip through: cover, scorecard, clubhouse, course map. */
+:root {
+  color-scheme: light;
+  --grass-a: #5c9447;
+  --grass-b: #67a151;
+  --paper: #fbfaf3;
+  --paper-edge: #e9e6d6;
+  --ink: #1d5236;          /* printed green ink */
+  --ink-soft: #5d7a68;
+  --rule: #b9cdbd;
+  --pencil: #3d3f44;       /* handwritten pencil */
+  --flag: #c8352b;
+  --sand: #eadfb8;
+  --fair: #bfdca9;
+  --green: #9fcf86;
+  --print: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --crest: "Libre Caslon Display", Georgia, "Times New Roman", serif;
+  --hand: "Shadows Into Light", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  min-height: 100%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0.1 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(110deg, var(--grass-a) 0 90px, var(--grass-b) 90px 180px);
+  font-family: var(--print);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+
+.stage {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+  perspective: 1800px;
+}
+
+/* Props on the grass */
+.prop { position: fixed; z-index: 0; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+.ball-link { position: fixed; right: 7vw; bottom: 9vh; z-index: 2; display: flex; flex-direction: column; align-items: center; text-decoration: none; transition: transform .2s; }
+.ball-link:hover { transform: translateY(-4px) rotate(-6deg); }
+.ball-link svg { filter: drop-shadow(0 6px 5px rgba(0,0,0,.3)); }
+.ball-link .tag { font-family: var(--hand); color: #fff; font-size: 22px; margin-top: 6px; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.pencil { left: 6vw; top: 14vh; transform: rotate(-28deg); }
+.tee { left: 9vw; bottom: 12vh; transform: rotate(18deg); }
+
+/* The card */
+.card {
+  position: relative; z-index: 1;
+  width: min(880px, 100%);
+  transform: rotate(-1.2deg);
+  transform-style: preserve-3d;
+}
+.flip { transition: transform .32s ease-in; transform-style: preserve-3d; cursor: pointer; }
+.panel {
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--paper-edge), 0 18px 40px rgba(20,45,20,.35), 0 3px 8px rgba(20,45,20,.25);
+  padding: clamp(18px, 3.4vw, 34px);
+  position: relative;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+.panel::after { /* printed border */
+  content: ""; position: absolute; inset: 10px; border: 1.5px solid var(--ink); border-radius: 3px; pointer-events: none; opacity: .85;
+}
+.panel[hidden] { display: none !important; }
+
+/* Printed type */
+.small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.hand { font-family: var(--hand); color: var(--pencil); }
+
+/* Cover */
+.cover { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; min-height: 440px; }
+.crest { width: 112px; height: 112px; }
+.club { font-family: var(--crest); font-size: clamp(40px, 7vw, 64px); line-height: .95; margin: 14px 0 6px; color: var(--ink); text-wrap: balance; }
+.est { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
+.cover p.blurb { font-family: var(--crest); font-size: 18px; color: var(--ink-soft); margin: 16px 0 0; max-width: 34ch; line-height: 1.45; }
+.ratings { border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.ratings .hd { background: var(--ink); color: var(--paper); text-align: center; font-weight: 600; letter-spacing: .2em; font-size: 13px; padding: 6px; }
+.ratings table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ratings td { border-top: 1px solid var(--rule); padding: 8px 12px; }
+.ratings td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.player { margin-top: 18px; display: grid; gap: 10px; }
+.line { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--ink-soft); padding-bottom: 2px; }
+.line .small { flex: none; }
+.line .hand { font-size: 24px; line-height: 1; }
+
+/* Scorecard grid */
+.sc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sc-head h2 { font-family: var(--crest); font-weight: 400; font-size: 30px; margin: 0; }
+.grid-wrap { overflow-x: auto; }
+table.sc { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 15px; }
+table.sc th { background: var(--ink); color: var(--paper); font-weight: 600; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; padding: 7px 10px; text-align: left; border: 1px solid var(--ink); }
+table.sc td { border: 1px solid var(--rule); padding: 9px 10px; vertical-align: top; }
+table.sc td.no { width: 44px; text-align: center; font-weight: 700; font-size: 20px; color: var(--ink); background: rgba(29,82,54,.06); }
+table.sc .co { font-weight: 600; font-size: 17px; line-height: 1.15; }
+table.sc .ro { color: var(--ink-soft); font-size: 14px; }
+table.sc .yd { font-size: 13px; color: var(--ink-soft); white-space: nowrap; letter-spacing: .04em; }
+table.sc td.score { width: 30%; }
+table.sc td.score .hand { font-size: 21px; line-height: 1.15; display: block; }
+.circle { display: inline-block; border: 1.8px solid var(--flag); border-radius: 50%; padding: 0 8px; transform: rotate(-4deg); color: var(--flag); }
+table.sc tr.out td { background: rgba(29,82,54,.08); font-weight: 700; letter-spacing: .12em; font-size: 13px; text-transform: uppercase; }
+table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 21px; }
+.attest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+
+/* Clubhouse */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.two h2 { font-family: var(--crest); font-weight: 400; font-size: 26px; margin: 0 0 10px; }
+.members { list-style: none; margin: 0; padding: 0; }
+.members li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--rule); }
+.members .pos { font-weight: 700; color: var(--ink-soft); }
+.members b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; }
+.members span { font-size: 14px; color: var(--ink-soft); }
+.members .since { font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; white-space: nowrap; }
+.notes { background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); padding-top: 2px; }
+.notes p { margin: 0; font-family: var(--hand); color: var(--pencil); font-size: 21px; line-height: 32px; }
+.notes p b { font-weight: 400; color: var(--ink); }
+.bag { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.bag span { border: 1.3px solid var(--ink); border-radius: 3px; padding: 2px 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+
+/* Course map */
+.map-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.map-head h2 { font-family: var(--crest); font-weight: 400; font-size: 30px; margin: 0; }
+.holes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hole { border: 1.3px solid var(--rule); border-radius: 4px; padding: 8px 10px 10px; background: rgba(159,207,134,.08); }
+.hole svg { display: block; width: 100%; height: auto; }
+.hole .cap { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.hole .cap b { font-size: 16px; font-weight: 600; line-height: 1.15; }
+.hole .cap span { font-size: 12px; color: var(--ink-soft); letter-spacing: .06em; white-space: nowrap; }
+.hole .hand { font-size: 18px; display: block; line-height: 1.1; margin-top: 2px; }
+.hole.here { border-color: var(--flag); }
+
+/* Controls */
+.controls { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.tabs button, .arrow {
+  border: 0; background: rgba(255,255,255,.18); color: #fff; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  font-family: var(--print); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 13px;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.tabs button[aria-current="true"] { background: #fff; color: var(--ink); }
+.arrow { padding: 7px 12px; font-size: 16px; }
+.hint { font-family: var(--hand); color: #fff; font-size: 22px; text-shadow: 0 1px 2px rgba(0,0,0,.35); margin: 0; }
+
+@media (max-width: 760px) {
+  .cover, .two { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .holes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .attest { grid-template-columns: minmax(0, 1fr); }
+  .card { transform: none; }
+  .prop, .ball-link { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .flip, .ball-link { transition: none; } }
+</style>
+</head>
+<body>
+<!-- props on the grass -->
+<svg class="prop pencil" width="190" height="22" viewBox="0 0 190 22" aria-hidden="true">
+  <rect x="0" y="3" width="150" height="16" rx="2" fill="#f2c94c"/><rect x="0" y="3" width="150" height="5" fill="#f7d96d"/>
+  <rect x="0" y="3" width="14" height="16" fill="#c9c9c9"/><polygon points="150,3 182,11 150,19" fill="#e8cfa4"/><polygon points="174,9 190,11 174,13" fill="#444"/>
+</svg>
+<svg class="prop tee" width="22" height="90" viewBox="0 0 22 90" aria-hidden="true">
+  <path d="M1 4 Q11 12 21 4 L13 16 L12 86 Q11 90 10 86 L9 16 Z" fill="#f4f1e6" stroke="#cfcab6"/>
+</svg>
+<a class="ball-link" href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener" aria-label="Cole's LinkedIn">
+  <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+    <defs><radialGradient id="b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d8dbd6"/></radialGradient></defs>
+    <circle cx="37" cy="37" r="34" fill="url(#b)"/>
+    <g fill="#c3c7c0" opacity=".7"><circle cx="24" cy="24" r="3"/><circle cx="37" cy="19" r="3"/><circle cx="50" cy="25" r="3"/><circle cx="20" cy="38" r="3"/><circle cx="33" cy="33" r="3"/><circle cx="46" cy="38" r="3"/><circle cx="56" cy="40" r="3"/><circle cx="27" cy="50" r="3"/><circle cx="40" cy="48" r="3"/><circle cx="51" cy="53" r="3"/><circle cx="36" cy="60" r="3"/></g>
+  </svg>
+  <span class="tag">my LinkedIn ↗</span>
+</a>
+
+<main class="stage">
+  <div class="card">
+    <div class="flip" id="flip" role="region" aria-live="polite" aria-label="Scorecard. Click to flip to the next panel.">
+
+      <!-- 1. Cover -->
+      <section class="panel" data-name="Cover">
+        <div class="cover">
+          <div>
+            <svg class="crest" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="var(--ink)" stroke-width="1"/>
+              <text x="60" y="70" text-anchor="middle" font-family="Libre Caslon Display, Georgia, serif" font-size="34" fill="var(--ink)">CJ</text>
+              <path d="M60 18 v22" stroke="var(--ink)" stroke-width="1.6"/><path d="M60 18 l12 4 -12 4z" fill="var(--flag)"/>
+              <text x="60" y="96" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="9" letter-spacing="2.5" fill="var(--ink)">BOSTON · MA</text>
+            </svg>
+            <h1 class="club">Cole Johnson</h1>
+            <div class="est">Golf Club · Boston, MA</div>
+            <p class="blurb">Finance student at Northeastern. I build with AI, dig into blockchain data, and spent two seasons working a country club bag room.</p>
+          </div>
+          <div>
+            <div class="ratings">
+              <div class="hd">COURSE RATING</div>
+              <table>
+                <tr><td>School</td><td>Northeastern '29</td></tr>
+                <tr><td>Major</td><td>Finance</td></tr>
+                <tr><td>Minor</td><td>Interdisciplinary AI</td></tr>
+                <tr><td>Rating (GPA)</td><td>3.9</td></tr>
+                <tr><td>Holes played</td><td>5</td></tr>
+              </table>
+            </div>
+            <div class="player">
+              <div class="line"><span class="small">Player</span><span class="hand">Cole Johnson</span></div>
+              <div class="line"><span class="small">Date</span><span class="hand">Nov 30, 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Scorecard -->
+      <section class="panel" data-name="Scorecard" hidden>
+        <div class="sc-head"><h2>Scorecard</h2><span class="small">Experience · front five</span></div>
+        <div class="grid-wrap">
+          <table class="sc">
+            <thead><tr><th>Hole</th><th>Course</th><th>Yards</th><th>Score</th></tr></thead>
+            <tbody>
+              <tr><td class="no">1</td><td><div class="co">Country Club of New Canaan</div><div class="ro">Bag Room · New Canaan, CT</div></td><td class="yd">APR '24 – JUN '25</td><td class="score"><span class="hand">ran the bag room + range, tournament days</span></td></tr>
+              <tr><td class="no">2</td><td><div class="co">HashWorks Industries</div><div class="ro">Crypto Analysis Intern · Westport, CT</div></td><td class="yd">JUN – AUG '25</td><td class="score"><span class="hand">mapped 50+ Bitcoin ATMs, traced wallets, built a flagging model</span></td></tr>
+              <tr><td class="no">3</td><td><div class="co">Brown Brothers Harriman</div><div class="ro">Capital Partners Bridge Program · New York</div></td><td class="yd">MAY '26</td><td class="score"><span class="hand">comps, DCF + LBO on a live PE case</span></td></tr>
+              <tr><td class="no">4</td><td><div class="co">Haven256</div><div class="ro">AI/Blockchain Intern · Westport, CT</div></td><td class="yd">MAY – SEP '26</td><td class="score"><span class="hand"><span class="circle">4</span> products shipped in 12 weeks, pitched to the partners</span></td></tr>
+              <tr><td class="no">5</td><td><div class="co">AI Northeastern Investment Teams</div><div class="ro">Investment Team Member</div><div class="co" style="margin-top:8px">Global Research &amp; Consulting Group</div><div class="ro">Junior Insights Researcher</div></td><td class="yd">SEP '26 – NOW</td><td class="score"><span class="hand">in play: stock pitches + sustainability articles</span></td></tr>
+              <tr class="out"><td></td><td>Out</td><td>3 internships</td><td><span class="hand">4 products, 1 PE case, still playing</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attest">
+          <div class="line"><span class="small">Scorer</span><span class="hand">C. Johnson</span></div>
+          <div class="line"><span class="small">Attest</span><span class="hand">see LinkedIn</span></div>
+          <div class="line"><span class="small">Tees</span><span class="hand">Blue</span></div>
+        </div>
+      </section>
+
+      <!-- 3. Clubhouse -->
+      <section class="panel" data-name="Clubhouse" hidden>
+        <div class="two">
+          <div>
+            <h2>Member clubs</h2>
+            <ul class="members">
+              <li><span class="pos">T1</span><div><b>AI Northeastern Investment Teams</b><span>Investment Team Member</span></div><span class="since">SEP '26</span></li>
+              <li><span class="pos">T1</span><div><b>Global Research &amp; Consulting Group</b><span>Junior Insights Researcher</span></div><span class="since">SEP '26</span></li>
+              <li><span class="pos">3</span><div><b>Northeastern Blockchain Club</b><span>Member · crypto custody research</span></div><span class="since">SEP '25</span></li>
+              <li><span class="pos">4</span><div><b>Pi Kappa Phi</b><span>Fraternity brother</span></div><span class="since">ACTIVE</span></li>
+              <li><span class="pos">5</span><div><b>B+</b><span>Captain</span></div><span class="since">CAPTAIN</span></li>
+              <li><span class="pos">6</span><div><b>Weston High School Soccer</b><span>Varsity captain</span></div><span class="since">ALUMNI</span></li>
+            </ul>
+            <div class="bag" aria-label="In the bag">
+              <span>Excel modeling</span><span>Claude Code</span><span>Postgres</span><span>GitHub</span><span>MetaSleuth</span>
+            </div>
+          </div>
+          <div>
+            <h2>Recent rounds</h2>
+            <div class="notes">
+              <p><b>Nov '26</b> · built the Nebius (NBIS) valuation + pitch deck for AI Northeastern</p>
+              <p><b>Fall '26</b> · writing a GRC Insights article on sustainability</p>
+              <p><b>Fall '26</b> · crypto cold-storage research for the Blockchain Club</p>
+              <p><b>Sep '26</b> · presented the Haven256 AI platform to the Managing Partners</p>
+              <p><b>Off the course</b> · golf, soccer, skiing, saxophone</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Course map (back of the card) -->
+      <section class="panel" data-name="Course map" hidden>
+        <div class="map-head"><h2>Course map</h2><span class="small">Back of the card · the course so far</span></div>
+        <div class="holes" id="holes"></div>
+      </section>
+    </div>
+  </div>
+
+  <nav class="controls" aria-label="Scorecard panels">
+    <button class="arrow" id="prev" type="button" aria-label="Previous panel">←</button>
+    <div class="tabs" id="tabs"></div>
+    <button class="arrow" id="next" type="button" aria-label="Next panel">→</button>
+  </nav>
+  <p class="hint">click the card to flip it ↻</p>
+</main>
+
+<script>
+(() => {
+  // ---------- course map: one drawn hole per stop ----------
+  const holes = [
+    { n: 1, name: "Country Club", when: "2024–25", note: "where it started", shape: 0 },
+    { n: 2, name: "HashWorks", when: "Summer '25", note: "crypto forensics", shape: 1 },
+    { n: 3, name: "BBH", when: "May '26", note: "PE case, NYC", shape: 2 },
+    { n: 4, name: "Haven256", when: "Summer '26", note: "birdie: 4 products", shape: 1, flip: true },
+    { n: 5, name: "AI Northeastern + GRC", when: "Now", note: "in play", shape: 0, flip: true, here: true },
+    { n: 19, name: "19th hole", when: "Say hi", note: "find me on LinkedIn", shape: 3 }
+  ];
+  const fairways = [
+    "M30 118 C 60 90, 90 96, 120 72 S 170 40, 196 34",
+    "M30 116 C 70 116, 90 60, 130 64 S 180 70, 196 36",
+    "M34 112 C 70 104, 120 92, 196 40",
+    "M40 100 Q 110 70, 190 70"
+  ];
+  const wrap = document.getElementById("holes");
+  holes.forEach(h => {
+    const d = fairways[h.shape];
+    const flip = h.flip ? 'transform="translate(226 0) scale(-1 1)"' : "";
+    const green = h.shape === 3 ? "" : `<ellipse cx="196" cy="34" rx="20" ry="14" fill="var(--green)" stroke="var(--ink)" stroke-width="1"/>
+      <line x1="198" y1="34" x2="198" y2="8" stroke="var(--ink)" stroke-width="1.6"/><path d="M198 8 l13 4 -13 4z" fill="var(--flag)"/>
+      <ellipse cx="${150 + h.n * 3}" cy="${92 - h.n}" rx="13" ry="6" fill="var(--sand)" stroke="#cdbf8f" stroke-width=".8"/>`;
+    const clubhouse = h.shape === 3 ? `<rect x="150" y="44" width="52" height="36" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><path d="M144 46 L176 24 L208 46" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="170" y="60" width="12" height="20" fill="none" stroke="var(--ink)"/>` : "";
+    const el = document.createElement("div");
+    el.className = "hole" + (h.here ? " here" : "");
+    el.innerHTML = `
+      <svg viewBox="0 0 226 132" aria-hidden="true">
+        <g ${flip}>
+          <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+          <path d="${d}" fill="none" stroke="var(--fair)" stroke-width="27" stroke-linecap="round"/>
+          <path d="${d}" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 6" opacity=".9"/>
+          <rect x="${h.shape === 3 ? 30 : 22}" y="${h.shape === 3 ? 94 : 110}" width="16" height="10" rx="2" fill="var(--green)" stroke="var(--ink)"/>
+          ${green}${clubhouse}
+        </g>
+        <circle cx="${h.flip ? 206 : 20}" cy="20" r="14" fill="${h.here ? "var(--flag)" : "var(--ink)"}"/>
+        <text x="${h.flip ? 206 : 20}" y="25" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="#fff">${h.n}</text>
+      </svg>
+      <div class="cap"><b>${h.name}</b><span>${h.when}</span></div>
+      <span class="hand">${h.note}</span>`;
+    if (h.n === 19) {
+      const a = document.createElement("a");
+      a.href = "https://www.linkedin.com/in/cole-r-johnson/"; a.target = "_blank"; a.rel = "noopener";
+      a.style.textDecoration = "none"; a.appendChild(el); wrap.appendChild(a);
+    } else wrap.appendChild(el);
+  });
+
+  // ---------- flipping ----------
+  const flipEl = document.getElementById("flip");
+  const panels = [...flipEl.querySelectorAll(".panel")];
+  const tabs = document.getElementById("tabs");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, busy = false;
+
+  panels.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = p.dataset.name;
+    b.addEventListener("click", e => { e.stopPropagation(); go(i); });
+    tabs.appendChild(b);
+  });
+  function mark() { [...tabs.children].forEach((b, i) => b.setAttribute("aria-current", i === cur)); }
+
+  function show(i) { panels.forEach((p, j) => p.hidden = j !== i); cur = i; mark(); }
+  function go(i) {
+    i = (i + panels.length) % panels.length;
+    if (i === cur || busy) return;
+    if (reduce) return show(i);
+    busy = true;
+    const dir = i > cur ? 1 : -1;
+    flipEl.style.transition = "transform .28s ease-in";
+    flipEl.style.transform = `rotateY(${90 * dir}deg)`;
+    setTimeout(() => {
+      show(i);
+      flipEl.style.transition = "none";
+      flipEl.style.transform = `rotateY(${-90 * dir}deg)`;
+      flipEl.offsetWidth;
+      flipEl.style.transition = "transform .32s ease-out";
+      flipEl.style.transform = "rotateY(0deg)";
+      setTimeout(() => busy = false, 330);
+    }, 280);
+  }
+
+  flipEl.addEventListener("click", e => { if (e.target.closest("a")) return; go(cur + 1); });
+  document.getElementById("next").addEventListener("click", () => go(cur + 1));
+  document.getElementById("prev").addEventListener("click", () => go(cur - 1));
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") go(cur + 1);
+    if (e.key === "ArrowLeft") go(cur - 1);
+  });
+  const slug = n => n.toLowerCase().replace(/\s+/g, "-");
+  const fromHash = () => { const k = panels.findIndex(p => slug(p.dataset.name) === location.hash.slice(1)); return k < 0 ? 0 : k; };
+  show(fromHash());
+  window.addEventListener("hashchange", () => go(fromHash()));
+})();
+</script>
+</body>
+</html>

@@ -95,7 +95,32 @@ footer .links { display: flex; gap: 20px; }
 footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 footer a:hover { border-color: var(--ink); }
 
+/* Section headings */
+.sec h2 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.sec h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink); }
+.sec.green h2::before { background: var(--up); }
+
+/* Experience: holdings-style table */
+.hold { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row .dt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .co { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.row .co em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 15px; }
+.row p { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 60ch; }
+.row .loc { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.row.cur .dt { color: var(--up); }
+
+/* Recent: newest-first feed */
+.feed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.feed li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.feed .when { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--up); }
+.feed b { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.feed span { font-size: 14px; color: var(--muted); }
+
 @media (max-width: 720px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .row .loc { order: 3; }
+  .feed { grid-template-columns: minmax(0, 1fr); }
   .quote { padding: 20px; }
   .price { text-align: left; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -111,8 +136,8 @@ footer a:hover { border-color: var(--ink); }
   <header class="top">
     <div class="brand"><b>colerjohnson</b>.com</div>
     <nav aria-label="Main">
-      <a href="#now">Now</a>
-      <a href="#built">Built</a>
+      <a href="#experience">Experience</a>
+      <a href="#recent">Recent</a>
       <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
   </header>
@@ -151,31 +176,45 @@ footer a:hover { border-color: var(--ink); }
     </div>
   </section>
 
-  <section class="cols">
-    <div class="col" id="now">
-      <h2>Now</h2>
-      <ul>
-        <li><b>Pitching Nebius (NBIS)</b><span>Building the valuation and thesis with the AI Northeastern investment team.</span></li>
-        <li><b>Writing for GRC</b><span>Research articles on sustainability and social change.</span></li>
-        <li><b>Blockchain Club</b><span>Comparing cold-storage setups for securing crypto.</span></li>
-      </ul>
+  <section class="sec" id="experience">
+    <h2>Experience</h2>
+    <div class="hold">
+      <div class="row cur">
+        <div class="dt">SEP 2026 – NOW</div>
+        <div><div class="co">AI Northeastern Investment Teams <em>· Investment Team Member</em></div><p>Research companies and build investment theses with a team, using AI tools and shared research models.</p></div>
+        <div class="loc">Boston, MA</div>
+      </div>
+      <div class="row">
+        <div class="dt">MAY – SEP 2026</div>
+        <div><div class="co">Haven256 <em>· AI/Blockchain Intern</em></div><p>Took an internal AI platform to production in 12 weeks and shipped four products, then presented it to the Managing Partners.</p></div>
+        <div class="loc">Westport, CT</div>
+      </div>
+      <div class="row">
+        <div class="dt">MAY 2026</div>
+        <div><div class="co">Brown Brothers Harriman <em>· Capital Partners Bridge Program</em></div><p>Built comps, a DCF and an LBO on a live private equity case and pitched the deal recommendation.</p></div>
+        <div class="loc">New York, NY</div>
+      </div>
+      <div class="row">
+        <div class="dt">JUN – AUG 2025</div>
+        <div><div class="co">HashWorks Industries <em>· Crypto Analysis Intern</em></div><p>Mapped 50+ Bitcoin ATMs, traced wallet flows with MetaSleuth, and built a model that flags suspicious activity.</p></div>
+        <div class="loc">Westport, CT</div>
+      </div>
+      <div class="row">
+        <div class="dt">APR 2024 – JUN 2025</div>
+        <div><div class="co">Country Club of New Canaan <em>· Bag Room</em></div><p>Ran the bag room and range and supported tournament operations.</p></div>
+        <div class="loc">New Canaan, CT</div>
+      </div>
     </div>
-    <div class="col" id="built">
-      <h2>Built</h2>
-      <ul>
-        <li><b>An AI platform at Haven256</b><span>Took it to production in 12 weeks: a document Q&amp;A tool, contract and regulatory feeds, and a competitive intel engine.</span></li>
-        <li><b>A crypto forensics model</b><span>Flags suspicious Bitcoin ATM activity from on-chain data, after mapping 50+ ATMs by hand.</span></li>
-        <li><b>A PE deal case at BBH</b><span>Comps, DCF and LBO with a four-person team, pitched to BBH professionals.</span></li>
-      </ul>
-    </div>
-    <div class="col" id="learning">
-      <h2>Learning</h2>
-      <ul>
-        <li><b>AI, formally</b><span>Minor in Interdisciplinary AI alongside a finance concentration.</span></li>
-        <li><b>Shipping with Claude Code</b><span>Turning research workflows into tools the team actually uses.</span></li>
-        <li><b>Saxophone</b><span>Plus soccer, golf, skiing, and too many Boston sports games.</span></li>
-      </ul>
-    </div>
+  </section>
+
+  <section class="sec green" id="recent">
+    <h2>Recent</h2>
+    <ul class="feed">
+      <li><span class="when">Nov 2026</span><b>Nebius (NBIS) stock pitch</b><span>Built the valuation, bear/base/bull cases and pitch deck for the AI Northeastern investment team.</span></li>
+      <li><span class="when">Fall 2026</span><b>GRC Insights article</b><span>Researching and writing an article on sustainability for the Global Research and Consulting Group.</span></li>
+      <li><span class="when">Fall 2026</span><b>Crypto cold-storage research</b><span>Comparing hardware and air-gapped wallets for the Northeastern Blockchain Club.</span></li>
+      <li><span class="when">Sep 2026</span><b>Presented to Haven256's Managing Partners</b><span>Walked the firm's leadership through the AI platform our intern team took to production.</span></li>
+    </ul>
   </section>
 
   <footer>

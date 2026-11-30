@@ -61,9 +61,14 @@ button { font: inherit; }
 
 /* Props on the grass */
 .prop { position: fixed; z-index: 0; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
-.ball-link { position: fixed; right: 7vw; bottom: 8vh; z-index: 2; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-.ball-link .ball { transition: transform .35s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 90%; }
-.ball-link:hover .ball, .ball-link:focus-visible .ball { transform: translateY(-10px) rotate(-18deg); }
+.ball-link { position: fixed; right: max(14vw, 170px); bottom: 8vh; z-index: 2; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.ball-link svg { overflow: visible; }
+.ball-link .ball { transform-box: view-box; transform-origin: 55px 52px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.ball-link:hover .ball { transform: translateY(-4px); }
+.ball-link .tee-g { transform-box: view-box; transform-origin: 55px 140px; }
+.club { position: absolute; left: 77px; top: -114px; width: 65px; height: 200px; overflow: visible; pointer-events: none; opacity: 0; transform-origin: 24.5px 0; filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
+.ball-link.swinging { pointer-events: none; }
+.puff { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #7fbf5e; pointer-events: none; opacity: 0; }
 .ball-link .tag { margin-top: 2px; font-family: var(--print); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); background: var(--paper); padding: 3px 9px; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,.35); transform: rotate(-3deg); }
 .pencil { left: 6vw; top: 14vh; transform: rotate(-28deg); }
 .tee { left: 9vw; bottom: 12vh; transform: rotate(18deg); }
@@ -263,23 +268,47 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   <path d="M2 5 Q13 13 24 5 L15 18 L14 90 Q13 95 12 90 L11 18 Z" fill="url(#teeP)" stroke="#8d6d3c" stroke-width=".6"/>
   <ellipse cx="13" cy="5" rx="11" ry="3" fill="#f6e2b8" stroke="#8d6d3c" stroke-width=".6"/>
 </svg>
-<a class="ball-link" href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener" aria-label="Cole's LinkedIn">
+<a class="ball-link" id="ballLink" href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener" aria-label="Cole's LinkedIn">
+  <svg class="club" id="club" viewBox="0 0 80 245" aria-hidden="true">
+    <defs>
+      <linearGradient id="shaft" x1="0" x2="1"><stop offset="0" stop-color="#7d8288"/><stop offset=".45" stop-color="#eef1f4"/><stop offset="1" stop-color="#6b7076"/></linearGradient>
+      <linearGradient id="grip" x1="0" x2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset=".5" stop-color="#4a4a4a"/><stop offset="1" stop-color="#111"/></linearGradient>
+      <radialGradient id="crown" cx=".6" cy=".3" r=".9"><stop offset="0" stop-color="#5a5f66"/><stop offset=".5" stop-color="#26292e"/><stop offset="1" stop-color="#0d0e10"/></radialGradient>
+    </defs>
+    <rect x="26" y="0" width="8" height="62" rx="3" fill="url(#grip)"/>
+    <path d="M26 10h8M26 20h8M26 30h8M26 40h8M26 50h8" stroke="#000" stroke-width=".6" opacity=".5"/>
+    <path d="M27.5 60 L29 214 L31.5 214 L32.5 60 Z" fill="url(#shaft)"/>
+    <path d="M28 210 Q27 222 22 226 L22 238 Q40 246 62 238 Q72 232 66 220 Q58 210 32 210 Z" fill="url(#crown)" stroke="#050505" stroke-width=".8"/>
+    <path d="M22 226 L22 238" stroke="#b9bec4" stroke-width="2.2"/>
+    <path d="M36 216 Q52 214 62 221" fill="none" stroke="#8a9098" stroke-width=".8" opacity=".7"/>
+    <text x="44" y="232" font-family="Barlow Condensed, sans-serif" font-size="6" font-weight="700" fill="#c9a24a" text-anchor="middle">CJ</text>
+  </svg>
   <svg width="110" height="150" viewBox="0 0 110 150" aria-hidden="true">
     <defs>
-      <radialGradient id="bShade" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef0ec"/><stop offset=".85" stop-color="#c9cdc6"/><stop offset="1" stop-color="#9ea39b"/></radialGradient>
-      <radialGradient id="bRim" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1c2a1c" stop-opacity=".32"/></radialGradient>
-      <radialGradient id="bSpec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bShade" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f4f5f1"/><stop offset=".75" stop-color="#d9ddd6"/><stop offset=".93" stop-color="#aeb4ad"/><stop offset="1" stop-color="#8f978f"/></radialGradient>
+      <radialGradient id="bRim" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#9fb6c9" stop-opacity="0"/><stop offset=".96" stop-color="#b8c8d6" stop-opacity=".35"/><stop offset="1" stop-color="#1c2a1c" stop-opacity=".45"/></radialGradient>
+      <radialGradient id="bAO" cx=".55" cy=".95" r=".45"><stop offset="0" stop-color="#2c3a2c" stop-opacity=".35"/><stop offset="1" stop-color="#2c3a2c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bSpec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".4" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <linearGradient id="teeG" x1="0" x2="1"><stop offset="0" stop-color="#cfc8ae"/><stop offset=".35" stop-color="#fbf8ee"/><stop offset="1" stop-color="#bdb59a"/></linearGradient>
-      <radialGradient id="ground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0b240b" stop-opacity=".55"/><stop offset="1" stop-color="#0b240b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0b240b" stop-opacity=".6"/><stop offset="1" stop-color="#0b240b" stop-opacity="0"/></radialGradient>
       <clipPath id="bClip"><circle cx="55" cy="52" r="40"/></clipPath>
     </defs>
-    <ellipse cx="58" cy="140" rx="30" ry="7" fill="url(#ground)"/>
-    <path d="M43 92 Q55 100 67 92 L58.5 106 L57 138 Q55 142 53 138 L51.5 106 Z" fill="url(#teeG)" stroke="#a39b80" stroke-width=".6"/>
-    <g class="ball">
+    <ellipse id="ballShadow" cx="60" cy="141" rx="32" ry="7" fill="url(#ground)"/>
+    <g class="tee-g" id="teeG">
+      <path d="M43 92 Q55 100 67 92 L58.5 106 L57 138 Q55 142 53 138 L51.5 106 Z" fill="url(#teeG)" stroke="#a39b80" stroke-width=".6"/>
+      <ellipse cx="55" cy="92.5" rx="12" ry="2.6" fill="#2a2a20" opacity=".25"/>
+    </g>
+    <g class="ball" id="ball">
       <circle cx="55" cy="52" r="40" fill="url(#bShade)"/>
       <g id="dimples" clip-path="url(#bClip)"></g>
+      <g clip-path="url(#bClip)" opacity=".78">
+        <text x="63" y="57" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-style="italic" font-size="13" fill="#15181c" transform="rotate(-12 63 57) skewX(-8)">CJ</text>
+        <text x="60" y="66" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="4.6" letter-spacing=".8" fill="#b3261e" transform="rotate(-12 60 66)">NORTHEASTERN</text>
+      </g>
+      <circle cx="55" cy="52" r="40" fill="url(#bAO)"/>
       <circle cx="55" cy="52" r="40" fill="url(#bRim)"/>
-      <ellipse cx="42" cy="36" rx="13" ry="9" fill="url(#bSpec)" transform="rotate(-30 42 36)"/>
+      <ellipse cx="41" cy="35" rx="12" ry="8" fill="url(#bSpec)" transform="rotate(-32 41 35)"/>
+      <ellipse cx="37.5" cy="32" rx="3.2" ry="2.2" fill="#fff" transform="rotate(-32 37.5 32)"/>
     </g>
   </svg>
   <span class="tag">LinkedIn ↗</span>
@@ -504,34 +533,78 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   const slug = n => n.toLowerCase().replace(/\s+/g, "-");
   const fromHash = () => { const k = panels.findIndex(p => slug(p.dataset.name) === location.hash.slice(1)); return k < 0 ? 0 : k; };
 
-  // 3D golf ball dimples: points on a sphere, projected and foreshortened toward the edge
+  // 3D golf ball dimples: Fibonacci points on a sphere, projected and foreshortened toward the edge.
+  // Dimples are cups, so the side facing the light (top-left) is shaded and the far side catches light.
   (() => {
     const g = document.getElementById("dimples"); if (!g) return;
-    const NS = "http://www.w3.org/2000/svg", cx = 55, cy = 52, R = 40, N = 260, ga = Math.PI * (3 - Math.sqrt(5));
-    const tiltX = -0.35, tiltY = 0.25;
+    const NS = "http://www.w3.org/2000/svg", cx = 55, cy = 52, R = 40, N = 420, ga = Math.PI * (3 - Math.sqrt(5));
+    const tiltX = -0.35, tiltY = 0.25, L = [-0.55, -0.6, 0.58];
+    const frag = document.createDocumentFragment();
+    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); frag.appendChild(e); };
     for (let i = 0; i < N; i++) {
-      let y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i;
-      let x = Math.cos(t) * r, z = Math.sin(t) * r;
-      // tilt the sphere a little so the pattern isn't symmetric
-      let y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX), z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
-      let x3 = x * Math.cos(tiltY) + z2 * Math.sin(tiltY), z3 = -x * Math.sin(tiltY) + z2 * Math.cos(tiltY);
-      if (z3 <= 0.08) continue;
-      const px = cx + x3 * R, py = cy + y2 * R, size = 2.9;
-      const ang = Math.atan2(y2, x3) * 180 / Math.PI;
-      const lit = Math.max(0, (-x3 * 0.6 - y2 * 0.6 + z3 * 0.5));   // light from top-left
-      const e = document.createElementNS(NS, "ellipse");
-      e.setAttribute("cx", px.toFixed(2)); e.setAttribute("cy", py.toFixed(2));
-      e.setAttribute("rx", (size * z3).toFixed(2)); e.setAttribute("ry", size.toFixed(2));
-      e.setAttribute("transform", `rotate(${ang.toFixed(1)} ${px.toFixed(2)} ${py.toFixed(2)})`);
-      e.setAttribute("fill", `rgba(90,100,90,${(0.10 + 0.14 * (1 - lit)).toFixed(3)})`);
-      g.appendChild(e);
-      const h = document.createElementNS(NS, "ellipse");
-      h.setAttribute("cx", (px + 0.6).toFixed(2)); h.setAttribute("cy", (py + 0.6).toFixed(2));
-      h.setAttribute("rx", (size * z3 * 0.55).toFixed(2)); h.setAttribute("ry", (size * 0.55).toFixed(2));
-      h.setAttribute("transform", e.getAttribute("transform"));
-      h.setAttribute("fill", `rgba(255,255,255,${(0.35 * lit).toFixed(3)})`);
-      g.appendChild(h);
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i;
+      const x = Math.cos(t) * r, z = Math.sin(t) * r;
+      const y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX), z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+      const x3 = x * Math.cos(tiltY) + z2 * Math.sin(tiltY), z3 = -x * Math.sin(tiltY) + z2 * Math.cos(tiltY);
+      if (z3 <= 0.05) continue;
+      const px = cx + x3 * R, py = cy + y2 * R, s0 = 2.35;
+      const rx = (s0 * Math.max(z3, 0.12)).toFixed(2), ry = s0.toFixed(2);
+      const rot = `rotate(${(Math.atan2(y2, x3) * 180 / Math.PI).toFixed(1)} ${px.toFixed(2)} ${py.toFixed(2)})`;
+      const lit = Math.max(0, x3 * L[0] + y2 * L[1] + z3 * L[2]);
+      const edge = 1 - z3;
+      add("ellipse", { cx: px.toFixed(2), cy: py.toFixed(2), rx, ry, transform: rot, fill: `rgba(120,128,120,${(0.06 + 0.10 * edge).toFixed(3)})` });
+      add("ellipse", { cx: (px - 0.55).toFixed(2), cy: (py - 0.55).toFixed(2), rx: (rx * 0.8).toFixed(2), ry: (ry * 0.8).toFixed(2), transform: rot, fill: `rgba(70,78,72,${(0.10 + 0.12 * lit).toFixed(3)})` });
+      add("ellipse", { cx: (px + 0.75).toFixed(2), cy: (py + 0.75).toFixed(2), rx: (rx * 0.5).toFixed(2), ry: (ry * 0.5).toFixed(2), transform: rot, fill: `rgba(255,255,255,${(0.25 + 0.45 * lit).toFixed(3)})` });
     }
+    g.appendChild(frag);
+  })();
+
+  // Driver swing: click the ball, the club swings through, the ball launches, then LinkedIn opens.
+  (() => {
+    const link = document.getElementById("ballLink"); if (!link) return;
+    const club = document.getElementById("club"), ball = document.getElementById("ball"), tee = document.getElementById("teeG"), shadow = document.getElementById("ballShadow");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let busy = false;
+    link.addEventListener("click", e => {
+      if (reduce || !club.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;   // normal link behavior
+      e.preventDefault(); if (busy) return; busy = true; link.classList.add("swinging");
+      const url = link.href;
+      // backswing → downswing → impact (≈62%) → follow-through
+      club.animate([
+        { opacity: 0, transform: "rotate(-55deg)" },
+        { opacity: 1, transform: "rotate(-62deg)", offset: 0.18 },
+        { opacity: 1, transform: "rotate(-68deg)", offset: 0.3, easing: "cubic-bezier(.55,0,.9,.4)" },
+        { opacity: 1, transform: "rotate(0deg)", offset: 0.62, easing: "cubic-bezier(.2,.6,.4,1)" },
+        { opacity: 1, transform: "rotate(85deg)", offset: 0.85 },
+        { opacity: 0, transform: "rotate(95deg)" }
+      ], { duration: 1000, fill: "forwards" });
+      setTimeout(() => {
+        // the hit: ball launches up and away, spinning and shrinking as it flies
+        ball.animate([
+          { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
+          { transform: "translate(-160px,-300px) scale(.45) rotate(-540deg)", opacity: 1, offset: 0.45 },
+          { transform: "translate(-260px,-640px) scale(.12) rotate(-1080deg)", opacity: 0 }
+        ], { duration: 950, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" });
+        shadow.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.4)" }], { duration: 400, fill: "forwards" });
+        tee.animate([{ transform: "rotate(0)" }, { transform: "rotate(-28deg) translate(-4px,2px)" }, { transform: "rotate(-22deg) translate(-4px,2px)" }], { duration: 500, easing: "ease-out", fill: "forwards" });
+        for (let i = 0; i < 9; i++) {           // grass and turf kicked up at impact
+          const d = document.createElement("span"); d.className = "puff";
+          d.style.left = "88px"; d.style.top = "86px"; d.style.background = i % 3 ? "#7fbf5e" : "#5a3d22";
+          link.appendChild(d);
+          const ang = (-150 + Math.random() * 80) * Math.PI / 180, dist = 30 + Math.random() * 40;
+          d.animate([{ opacity: 1, transform: "translate(0,0) scale(1)" }, { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.4)` }], { duration: 600, easing: "ease-out" }).onfinish = () => d.remove();
+        }
+      }, 620);
+      setTimeout(() => {                         // open while the click still counts as a user action
+        const w = window.open(url, "_blank");
+        if (w) w.opener = null; else location.href = url;
+      }, 1150);
+      setTimeout(() => {                         // tee it back up for next time
+        [club, ball, shadow, tee].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+        ball.animate([{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
+        link.classList.remove("swinging"); busy = false;
+      }, 1900);
+    });
   })();
   // Scale the fixed-size card so it always fits the window on desktop
   const card = document.querySelector(".card");

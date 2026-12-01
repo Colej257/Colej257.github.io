@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111a2b%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3ECJ%3C/text%3E%3C/svg%3E">
+<title>Cole Johnson</title>
+<meta name="description" content="Cole Johnson: Northeastern finance student working at the intersection of finance, AI, and blockchain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+html,body{margin:0}
+img{max-width:100%}
+
+/* Layout: two columns on desktop. A sticky identity panel sits on the left and the record scrolls on the right. Stacks to one column on phones. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #111a2b;
+  --muted: #5a6577;
+  --line: #dde3ec;
+  --accent: #1f5fd1;
+  --accent-soft: #e6eefc;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1320; --surface: #141c2c; --ink: #e8edf5; --muted: #9aa6b8;
+    --line: #253046; --accent: #7aa7ff; --accent-soft: #1a2944; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1320; --surface: #141c2c; --ink: #e8edf5; --muted: #9aa6b8;
+  --line: #253046; --accent: #7aa7ff; --accent-soft: #1a2944; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 56px 72px;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px;
+}
+
+/* Identity panel */
+.id { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 56px); align-self: start; display: flex; flex-direction: column; gap: 24px; }
+.mark {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--ink); color: var(--bg);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em;
+}
+.id h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.role { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+nav a { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; padding: 6px 0; }
+nav a::before { content: ""; width: 20px; height: 1px; background: var(--line); transition: width .2s, background .2s; }
+nav a:hover, nav a.on { color: var(--ink); text-decoration: none; }
+nav a:hover::before, nav a.on::before { width: 40px; background: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+.links span { color: var(--muted); }
+
+/* Record */
+main { display: flex; flex-direction: column; gap: 72px; min-width: 0; }
+section { scroll-margin-top: 32px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
+.lede { font-size: 20px; line-height: 1.55; max-width: 62ch; margin: 0; }
+.lede strong { font-weight: 600; }
+.now {
+  margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.now div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.now b { display: block; font-family: var(--font-display); font-size: 15px; }
+.now span { font-size: 13px; color: var(--muted); }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+.item {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px;
+  padding: 20px; margin: 0 -20px; border-radius: 12px; transition: background .2s;
+}
+.item:hover { background: var(--surface); }
+.when { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.when small { display: block; margin-top: 4px; font-size: 11px; }
+.item h3 { font-family: var(--font-display); font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+.item h3 em { font-style: normal; color: var(--muted); font-weight: 500; }
+.item ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 6px; max-width: 64ch; }
+.item ul li::marker { color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 500; }
+.card p { margin: 0; font-size: 15px; }
+.stat { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 24px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 32px 56px; }
+  .id { position: static; }
+  nav { display: none; }
+  .now { grid-template-columns: minmax(0, 1fr); }
+  .item { grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 16px 0; }
+  .item:hover { background: none; }
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <aside class="id">
+    <div class="mark" aria-hidden="true">CJ</div>
+    <div>
+      <h1>Cole Johnson</h1>
+      <p class="role">Finance student at Northeastern, building at the intersection of finance, AI, and blockchain.</p>
+    </div>
+    <div class="tags">
+      <span class="tag">Finance</span><span class="tag">AI</span><span class="tag">Blockchain</span>
+    </div>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about" class="on">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </nav>
+    <div class="links">
+      <span>Boston, MA</span>
+      <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about">
+      <p class="eyebrow">About</p>
+      <p class="lede">I study <strong>finance</strong> at Northeastern's D'Amore-McKim School of Business with a minor in <strong>artificial intelligence</strong>. I've shipped a production AI platform, built DCF and LBO models on a live private equity case, and traced Bitcoin flows for a crypto forensics project.</p>
+      <div class="now">
+        <div><b>Northeastern '29</b><span>BS Business Admin, 3.9 GPA</span></div>
+        <div><b>AI Northeastern</b><span>Investment Team Member</span></div>
+        <div><b>Haven256</b><span>AI/Blockchain Intern, 2026</span></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <p class="eyebrow">Experience</p>
+      <div class="list">
+        <article class="item">
+          <div class="when">MAY – SEP 2026<small>Westport, CT</small></div>
+          <div>
+            <h3>Haven256 <em>· AI/Blockchain Intern</em></h3>
+            <ul>
+              <li>Took an internal AI platform to production in 12 weeks alongside two interns and senior staff.</li>
+              <li>Shipped four products: a RAG knowledge base over internal firm documents, a contract intelligence tool, a regulatory feed, and a competitive intelligence engine.</li>
+              <li>Built features with Claude Code, Postgres, and AI embeddings, including secrets management and production monitoring, shipped through pull requests, code review, and deploys.</li>
+              <li>Presented the platform and the team's summer work to the firm's Managing Partners.</li>
+            </ul>
+            <div class="chips"><span class="chip">Claude Code</span><span class="chip">Postgres</span><span class="chip">Embeddings</span><span class="chip">GitHub</span></div>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">MAY 2026<small>New York, NY</small></div>
+          <div>
+            <h3>Brown Brothers Harriman <em>· Capital Partners Bridge Program</em></h3>
+            <ul>
+              <li>Trained in financial modeling, forecasting, debt structures, and covenant analysis on a live PE case.</li>
+              <li>Built comps, a DCF, and an LBO with a four-person team to decide whether to acquire a case company.</li>
+              <li>Pitched our recommendation to BBH professionals using Porter's Five Forces, SWOT, and PESTEL.</li>
+            </ul>
+            <div class="chips"><span class="chip">DCF</span><span class="chip">LBO</span><span class="chip">Comps</span></div>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">JUN – AUG 2025<small>Westport, CT</small></div>
+          <div>
+            <h3>HashWorks Industries <em>· Crypto Analysis Intern</em></h3>
+            <ul>
+              <li>Researched illicit Bitcoin ATM activity, laying the groundwork for a crypto forensics platform.</li>
+              <li>Documented 50+ Connecticut Bitcoin ATMs on-site, logging operator fees, KYC tiers, and GPS data.</li>
+              <li>Traced peel chains with MetaSleuth to find master wallets and map operator liquidity.</li>
+              <li>Built an Excel model that flags structuring and rapid same-wallet activity from blockchain data.</li>
+              <li>Briefed leadership with two 20+ page reports and scoped a full forensics platform.</li>
+            </ul>
+            <div class="chips"><span class="chip">MetaSleuth</span><span class="chip">On-chain analysis</span><span class="chip">Excel</span></div>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">APR 2024 – JUN 2025<small>New Canaan, CT</small></div>
+          <div>
+            <h3>Country Club of New Canaan <em>· Bag Room</em></h3>
+            <ul>
+              <li>Maintained the bag room and range and supported tournament operations in a fast-paced setting.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities">
+      <p class="eyebrow">Activities</p>
+      <div class="list">
+        <article class="item">
+          <div class="when">SEP 2026 – NOW</div>
+          <div>
+            <h3>AI Northeastern Investment Teams <em>· Investment Team Member</em></h3>
+            <ul>
+              <li>Research companies and build investment theses with a team, using AI tools to speed up analysis.</li>
+              <li>Build shared research tools and models for the team with Claude Code and GitHub.</li>
+              <li>Present stock pitches and research findings to the team.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">SEP 2026 – NOW</div>
+          <div>
+            <h3>Global Research and Consulting Group <em>· Junior Insights Researcher</em></h3>
+            <ul>
+              <li>Research sustainability and social change topics using data and expert sources.</li>
+              <li>Write original articles that turn research into clear insights for a broad audience.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="item">
+          <div class="when">SEP 2025 – NOW</div>
+          <div>
+            <h3>Northeastern Blockchain Club <em>· Member</em></h3>
+            <ul>
+              <li>Research cold storage, comparing how hardware and air-gapped wallets secure private keys.</li>
+              <li>Present findings on custody risks and best practices for long-term crypto holdings.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <p class="eyebrow">Education</p>
+      <div class="grid2">
+        <div class="card">
+          <h4>May 2029 · Boston, MA</h4>
+          <p><b>Northeastern University</b><br>D'Amore-McKim School of Business</p>
+          <p style="color:var(--muted);margin-top:8px;font-size:14px">BS Business Administration, Finance concentration, minor in Interdisciplinary AI. Pi Kappa Phi; B+ Captain.</p>
+          <p class="stat" style="margin-top:12px">3.9 <span style="font-size:14px;color:var(--muted);font-weight:400">GPA</span></p>
+        </div>
+        <div class="card">
+          <h4>June 2025 · Weston, CT</h4>
+          <p><b>Weston High School</b><br>High School Diploma</p>
+          <p style="color:var(--muted);margin-top:8px;font-size:14px">4-year Principal Honor Roll. Varsity Soccer captain.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <p class="eyebrow">Skills &amp; Interests</p>
+      <div class="grid2">
+        <div class="card">
+          <h4>Tools</h4>
+          <div class="chips" style="margin:0">
+            <span class="chip">Excel modeling</span><span class="chip">Claude Code</span><span class="chip">Postgres</span><span class="chip">GitHub</span><span class="chip">MetaSleuth</span><span class="chip">Blockchain.com</span><span class="chip">ChatGPT</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Outside work</h4>
+          <p>Saxophone, soccer, golf, skiing, video games, and Boston sports.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Cole Johnson · Boston, MA</footer>
+  </main>
+</div>
+
+<script>
+// Highlight the nav link for the section in view
+(() => {
+  const links = [...document.querySelectorAll('nav a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('on'));
+        map.get(e.target.id)?.classList.add('on');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => io.observe(s));
+})();
+</script>
+
+</body>
+</html>

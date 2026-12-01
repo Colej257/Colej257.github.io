@@ -3,309 +3,614 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111a2b%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3ECJ%3C/text%3E%3C/svg%3E">
 <title>Cole Johnson</title>
-<meta name="description" content="Cole Johnson: Northeastern finance student working at the intersection of finance, AI, and blockchain.">
+<meta name="description" content="Cole Johnson: Northeastern finance student building with AI and blockchain. Flip through the scorecard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cole Johnson">
+<meta property="og:description" content="Northeastern finance student building with AI and blockchain. Flip through the scorecard.">
+<meta property="og:url" content="https://colej257.github.io/">
+<meta property="og:image" content="https://colej257.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cole Johnson headshot on a golf scorecard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://colej257.github.io/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Barlow+Condensed:wght@400;500;600;700&family=Patrick+Hand&display=swap">
 <style>
-html,body{margin:0}
-img{max-width:100%}
-
-/* Layout: two columns on desktop. A sticky identity panel sits on the left and the record scrolls on the right. Stacks to one column on phones. */
+/* A paper golf scorecard lying on a mowed fairway. Four panels you flip through: cover, scorecard, clubhouse, course map. */
 :root {
-  --bg: #f5f7fa;
-  --surface: #ffffff;
-  --ink: #111a2b;
-  --muted: #5a6577;
-  --line: #dde3ec;
-  --accent: #1f5fd1;
-  --accent-soft: #e6eefc;
-  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1320; --surface: #141c2c; --ink: #e8edf5; --muted: #9aa6b8;
-    --line: #253046; --accent: #7aa7ff; --accent-soft: #1a2944; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d1320; --surface: #141c2c; --ink: #e8edf5; --muted: #9aa6b8;
-  --line: #253046; --accent: #7aa7ff; --accent-soft: #1a2944; color-scheme: dark;
+  color-scheme: light;
+  --grass-a: #5c9447;
+  --grass-b: #67a151;
+  --paper: #fbfaf3;
+  --paper-edge: #e9e6d6;
+  --ink: #1d5236;          /* printed green ink */
+  --ink-soft: #5d7a68;
+  --rule: #b9cdbd;
+  --pencil: #3d3f44;       /* handwritten pencil */
+  --flag: #c8352b;
+  --sand: #eadfb8;
+  --fair: #bfdca9;
+  --green: #9fcf86;
+  --print: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --crest: "Libre Caslon Display", Georgia, "Times New Roman", serif;
+  --hand: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
 }
 * { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
 body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  background-color: #4f8f3f;
+  background-image:
+    radial-gradient(ellipse 110% 85% at 50% 40%, rgba(255,255,220,.10), transparent 55%, rgba(10,40,12,.28) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .3  0 0 0 0 .08  0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(135deg, rgba(255,255,235,.055) 0 120px, transparent 120px 240px),
+    repeating-linear-gradient(45deg, rgba(10,50,10,.05) 0 120px, transparent 120px 240px),
+    linear-gradient(170deg, #5c9c4a, #4a8a3a);
+  background-attachment: fixed;
+  font-family: var(--print);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
 
-.wrap {
-  max-width: 1120px; margin: 0 auto;
+.stage {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 56px 72px;
-  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px;
+  padding-block: 32px;
+  perspective: 1800px;
 }
 
-/* Identity panel */
-.id { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 56px); align-self: start; display: flex; flex-direction: column; gap: 24px; }
-.mark {
-  width: 56px; height: 56px; border-radius: 14px;
-  background: var(--ink); color: var(--bg);
-  display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em;
+/* Props on the grass */
+.prop { position: fixed; z-index: 0; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+.ball-link { position: fixed; right: max(14vw, 170px); bottom: 8vh; z-index: 2; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.ball-link svg { overflow: visible; }
+.ball-link .ball { transform-box: view-box; transform-origin: 55px 52px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.ball-link .tee-g { transform-box: view-box; transform-origin: 55px 140px; }
+.ball-link:hover .ball { transform: translateY(-3px); }
+.puff { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #7fbf5e; pointer-events: none; opacity: 0; }
+.ball-link .tag { margin-top: 2px; font-family: var(--print); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); background: var(--paper); padding: 3px 9px; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,.35); transform: rotate(-3deg); }
+.pencil { left: 6vw; top: 14vh; transform: rotate(-28deg); }
+.tee { left: 9vw; bottom: 12vh; transform: rotate(18deg); }
+
+/* The card */
+.card {
+  position: relative; z-index: 1;
+  width: min(880px, 100%);
+  transform: rotate(-1.2deg);
 }
-.id h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
-.role { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tag { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-nav a { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; padding: 6px 0; }
-nav a::before { content: ""; width: 20px; height: 1px; background: var(--line); transition: width .2s, background .2s; }
-nav a:hover, nav a.on { color: var(--ink); text-decoration: none; }
-nav a:hover::before, nav a.on::before { width: 40px; background: var(--ink); }
-.links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
-.links span { color: var(--muted); }
-
-/* Record */
-main { display: flex; flex-direction: column; gap: 72px; min-width: 0; }
-section { scroll-margin-top: 32px; }
-.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
-.lede { font-size: 20px; line-height: 1.55; max-width: 62ch; margin: 0; }
-.lede strong { font-weight: 600; }
-.now {
-  margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+.flip { cursor: pointer; perspective: 2400px; perspective-origin: 50% 50%; }
+.panel {
+  background-color: var(--paper);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.7),
+    0 1px 0 #d9d5c2,
+    0 2px 3px rgba(10,35,10,.28),
+    0 26px 44px -14px rgba(10,35,10,.5);
+  padding: clamp(18px, 3.4vw, 34px);
+  padding-bottom: calc(clamp(18px, 3.4vw, 34px) + 26px);
+  position: relative;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E"),
+    linear-gradient(175deg, #fffefa, #f7f5ea);
 }
-.now div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-.now b { display: block; font-family: var(--font-display); font-size: 15px; }
-.now span { font-size: 13px; color: var(--muted); }
-
-.list { display: flex; flex-direction: column; gap: 8px; }
-.item {
-  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px;
-  padding: 20px; margin: 0 -20px; border-radius: 12px; transition: background .2s;
+.panel::after { /* printed double rule, like a real club card */
+  content: ""; position: absolute; inset: 9px; border-radius: 2px; pointer-events: none;
+  box-shadow: inset 0 0 0 1.6px var(--ink), inset 0 0 0 4px transparent, inset 0 0 0 4.8px rgba(29,82,54,.7);
 }
-.item:hover { background: var(--surface); }
-.when { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
-.when small { display: block; margin-top: 4px; font-size: 11px; }
-.item h3 { font-family: var(--font-display); font-size: 18px; margin: 0; letter-spacing: -0.01em; }
-.item h3 em { font-style: normal; color: var(--muted); font-weight: 500; }
-.item ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 6px; max-width: 64ch; }
-.item ul li::marker { color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.chip { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
-
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-.card h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 500; }
-.card p { margin: 0; font-size: 15px; }
-.stat { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
-
-footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 24px; }
-
-@media (max-width: 860px) {
-  .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 32px 56px; }
-  .id { position: static; }
-  nav { display: none; }
-  .now { grid-template-columns: minmax(0, 1fr); }
-  .item { grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 16px 0; }
-  .item:hover { background: none; }
-  .grid2 { grid-template-columns: minmax(0, 1fr); }
+.panel::before { /* the bound edge of the page */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 26px; pointer-events: none; border-radius: 5px 0 0 5px;
+  background: linear-gradient(90deg, rgba(60,50,25,.16), rgba(60,50,25,.05) 30%, transparent);
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
-html { scroll-behavior: smooth; }
+.flip { position: relative; }
+.panel.turning { position: absolute; inset: 0; z-index: 3; transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; }
+.fine { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); opacity: .8; pointer-events: none; }
+.panel[hidden] { display: none !important; }
+
+/* Printed type */
+.small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.hand { font-family: var(--hand); color: var(--pencil); }
+
+/* Cover */
+.cover { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; min-height: 440px; }
+.crest { width: 132px; height: 132px; display: block; }
+.club { font-family: var(--crest); font-size: clamp(40px, 7vw, 64px); line-height: .95; margin: 14px 0 6px; color: var(--ink); text-wrap: balance; }
+.est { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
+.cover p.blurb { font-family: var(--print); font-size: 18px; letter-spacing: .01em; color: var(--ink-soft); margin: 16px 0 0; max-width: 34ch; line-height: 1.45; }
+.ratings { border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.ratings .hd { background: var(--ink); color: var(--paper); text-align: center; font-weight: 600; letter-spacing: .2em; font-size: 13px; padding: 6px; }
+.ratings table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ratings td { border-top: 1px solid var(--rule); padding: 8px 12px; }
+.ratings td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.player { margin-top: 18px; display: grid; gap: 10px; }
+.line { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--ink-soft); padding-bottom: 2px; }
+.line .small { flex: none; }
+.line .hand { font-size: 24px; line-height: 1; }
+
+/* Scorecard grid */
+.sc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sc-head h2 { font-family: var(--crest); font-weight: 400; font-size: 30px; margin: 0; }
+.grid-wrap { overflow-x: auto; }
+table.sc { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 15px; }
+table.sc th { background: var(--ink); color: var(--paper); font-weight: 600; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; padding: 7px 10px; text-align: left; border: 1px solid var(--ink); }
+table.sc td { border: 1px solid var(--rule); padding: 9px 10px; vertical-align: top; }
+table.sc td.no { width: 44px; text-align: center; font-weight: 700; font-size: 20px; color: var(--ink); background: rgba(29,82,54,.06); }
+table.sc .co { font-weight: 600; font-size: 17px; line-height: 1.15; }
+table.sc .ro { color: var(--ink-soft); font-size: 14px; }
+table.sc .yd { font-size: 13px; color: var(--ink-soft); white-space: nowrap; letter-spacing: .04em; }
+table.sc td.score { width: 30%; }
+table.sc td.score .hand { font-size: 21px; line-height: 1.15; display: block; }
+.circle { display: inline-block; border: 1.8px solid var(--flag); border-radius: 50%; padding: 0 8px; transform: rotate(-4deg); color: var(--flag); }
+table.sc tr.out td { background: rgba(29,82,54,.08); font-weight: 700; letter-spacing: .12em; font-size: 13px; text-transform: uppercase; }
+table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 21px; }
+.attest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+
+/* Clubhouse */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.two h2 { font-family: var(--crest); font-weight: 400; font-size: 26px; margin: 0 0 10px; }
+.members { list-style: none; margin: 0; padding: 0; }
+.members li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--rule); }
+.members .pos { font-weight: 700; color: var(--ink-soft); }
+.members b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; }
+.members span { font-size: 14px; color: var(--ink-soft); }
+.members .since { font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; white-space: nowrap; }
+.notes { background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); padding-top: 2px; }
+.notes p { margin: 0; font-family: var(--hand); color: var(--pencil); font-size: 21px; line-height: 32px; }
+.notes p b { font-weight: 400; color: var(--ink); }
+.bag { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.bag span { border: 1.3px solid var(--ink); border-radius: 3px; padding: 2px 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+
+/* Course map */
+.map-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.map-head h2 { font-family: var(--crest); font-weight: 400; font-size: 30px; margin: 0; }
+.holes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hole { border: 1.3px solid var(--rule); border-radius: 4px; padding: 8px 10px 10px; background: rgba(159,207,134,.08); }
+.hole svg { display: block; width: 100%; height: auto; }
+.hole .cap { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.hole .cap b { font-size: 16px; font-weight: 600; line-height: 1.15; }
+.hole .cap span { font-size: 12px; color: var(--ink-soft); letter-spacing: .06em; white-space: nowrap; }
+.hole .hand { font-size: 18px; display: block; line-height: 1.1; margin-top: 2px; }
+.hole.here { border-color: var(--flag); }
+
+
+.tees { gap: 12px; align-items: center; }
+.tee-key { position: relative; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.tee-key i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tee-key .ring { position: absolute; left: -7px; right: -9px; top: -5px; bottom: -6px; border: 1.6px solid var(--pencil); border-radius: 50%; transform: rotate(-6deg); opacity: .8; }
+.rules { margin-top: 8px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .03em; }
+.rules b { color: var(--ink); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; margin-right: 4px; }
+.smudge { display: none; position: absolute; width: 90px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(70,70,75,.10), transparent 70%); pointer-events: none; transform: rotate(-8deg); }
+/* Controls */
+.controls {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; justify-content: center;
+  padding: 7px 9px; border-radius: 999px;
+  background: linear-gradient(180deg, #264a31, #1c3925);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 0 rgba(0,0,0,.4), 0 10px 20px -6px rgba(0,0,0,.45);
+}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.tabs button {
+  border: 0; cursor: pointer; padding: 6px 15px 5px; border-radius: 999px;
+  font-family: var(--print); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12.5px;
+  color: var(--ink); background: var(--paper);
+  box-shadow: 0 1px 0 #cfc9b0, 0 2px 4px rgba(0,0,0,.3);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.tabs button:hover { transform: translateY(-1px); }
+.tabs button[aria-current="true"] { background: var(--ink); color: var(--paper); box-shadow: inset 0 2px 4px rgba(0,0,0,.4); transform: translateY(1px); }
+.arrow {
+  width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  font-family: var(--print); font-weight: 700; font-size: 16px; color: #3b3322;
+  background: radial-gradient(circle at 35% 30%, #fff6d8, #d9b862 45%, #9c7a2e 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,240,200,.5), inset 0 -2px 3px rgba(0,0,0,.25), 0 3px 6px rgba(0,0,0,.4);
+  transition: transform .15s;
+}
+.arrow:hover { transform: rotate(-12deg) scale(1.05); }
+.hint { font-family: var(--print); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,240,.85); font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.45); margin: 0; }
+
+@media (max-width: 760px) {
+  .cover, .two { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .holes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .attest { grid-template-columns: minmax(0, 1fr); }
+  .card { transform: none !important; }
+  .prop { display: none; }
+}
+
+/* Desktop: every panel is the same fixed size, and the whole card scales to fit the window */
+@media (min-width: 761px) {
+  .stage { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding-block: 20px; gap: 16px; justify-content: center; }
+  .card { width: 880px; flex: none; transform-origin: center center; }
+  .panel { height: 560px; overflow: hidden; }
+  .cover { min-height: 0; height: 100%; }
+  table.sc td { padding: 6px 10px; }
+  table.sc .co { font-size: 16px; }
+  table.sc .ro { font-size: 13px; }
+  table.sc td.score .hand { font-size: 18px; line-height: 1.1; }
+  table.sc tr.out .hand { font-size: 18px; }
+  .sc-head { margin-bottom: 8px; }
+  .sc-head h2, .map-head h2 { font-size: 26px; }
+  .attest { margin-top: 10px; }
+  .attest .hand { font-size: 20px; }
+  .notes p { font-size: 19px; line-height: 30px; }
+  .notes { background: repeating-linear-gradient(transparent 0 29px, var(--rule) 29px 30px); }
+  .members li { padding: 6px 0; }
+  .holes { gap: 10px; }
+  .hole { padding: 6px 8px 8px; }
+  .hole svg { height: 122px; }
+}
+/* Phones: card flows naturally, controls stay pinned to the bottom of the screen */
+@media (max-width: 760px) {
+  .stage { justify-content: flex-start; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  .controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(40,80,40,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .tabs button { padding: 6px 10px; font-size: 12px; }
+  .hint { display: none; }
+  /* footer page number sits under the content, not on top of it */
+  .panel { padding-bottom: 18px; }
+  .fine { position: static; margin-top: 18px; }
+  /* scorecard rows stack so dates + notes stay on screen (no sideways scroll) */
+  .grid-wrap { overflow: visible; }
+  table.sc { min-width: 0; display: block; }
+  table.sc thead { display: none; }
+  table.sc tbody { display: block; border-top: 1px solid var(--rule); }
+  table.sc tr { display: grid; grid-template-columns: 40px minmax(0, 1fr); border: 1px solid var(--rule); border-top: 0; }
+  table.sc td { border: 0; padding: 4px 10px; }
+  table.sc td:first-child { grid-row: span 3; border-right: 1px solid var(--rule); padding: 8px 0; }
+  table.sc td.no { width: auto; }
+  table.sc td:nth-child(2) { padding-top: 9px; }
+  table.sc td.score { width: auto; padding-bottom: 10px; }
+  table.sc td.score .hand { font-size: 19px; }
+  table.sc tr.out td { font-size: 12px; }
+  /* LinkedIn ball: shown under the card instead of floating on the grass */
+  html, body { height: auto; }
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  .ball-link { display: flex; position: relative; right: auto; bottom: auto; order: 2; align-self: center; margin: -70px 0 calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .ball-link svg { width: 82px; height: 112px; }
+  main.stage { order: 1; perspective: none; } /* perspective would trap the fixed tab bar inside the page */
+  .tabs { gap: 5px; }
+  .tabs button { padding: 6px 9px; font-size: 11.5px; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) { .flip, .ball-link { transition: none; } }
 </style>
 </head>
 <body>
+<!-- props on the grass -->
+<svg class="prop pencil" width="200" height="24" viewBox="0 0 200 24" aria-hidden="true">
+  <defs><linearGradient id="hex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe08a"/><stop offset=".33" stop-color="#f2c94c"/><stop offset=".34" stop-color="#e5b93a"/><stop offset=".66" stop-color="#d9a92c"/><stop offset=".67" stop-color="#c8981f"/><stop offset="1" stop-color="#b8891a"/></linearGradient>
+  <linearGradient id="fer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f1f1"/><stop offset=".5" stop-color="#a9a9a9"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient></defs>
+  <rect x="0" y="4" width="10" height="16" rx="3" fill="#e88a8a"/>
+  <rect x="9" y="4" width="14" height="16" fill="url(#fer)"/><path d="M13 4v16M17 4v16M21 4v16" stroke="#8a8a8a" stroke-width=".7"/>
+  <rect x="23" y="4" width="132" height="16" fill="url(#hex)"/>
+  <text x="40" y="15.5" font-family="Barlow Condensed, sans-serif" font-size="8" letter-spacing="1.5" fill="#1d5236">CJ · NORTHEASTERN '29</text>
+  <polygon points="155,4 186,12 155,20" fill="#e3c79a"/><polygon points="155,4 186,12 155,9" fill="#efd7ae"/>
+  <polygon points="178,10 192,12 178,14" fill="#3a3a3a"/>
+</svg>
+<svg class="prop tee" width="26" height="96" viewBox="0 0 26 96" aria-hidden="true">
+  <defs><linearGradient id="teeP" x1="0" x2="1"><stop offset="0" stop-color="#c7a46d"/><stop offset=".4" stop-color="#f0d6a3"/><stop offset="1" stop-color="#a9854c"/></linearGradient></defs>
+  <path d="M2 5 Q13 13 24 5 L15 18 L14 90 Q13 95 12 90 L11 18 Z" fill="url(#teeP)" stroke="#8d6d3c" stroke-width=".6"/>
+  <ellipse cx="13" cy="5" rx="11" ry="3" fill="#f6e2b8" stroke="#8d6d3c" stroke-width=".6"/>
+</svg>
+<a class="ball-link" id="ballLink" href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener" aria-label="Cole's LinkedIn">
+  <svg width="110" height="150" viewBox="0 0 110 150" aria-hidden="true">
+    <defs>
+      <radialGradient id="bShade" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f4f5f1"/><stop offset=".75" stop-color="#d9ddd6"/><stop offset=".93" stop-color="#aeb4ad"/><stop offset="1" stop-color="#8f978f"/></radialGradient>
+      <radialGradient id="bRim" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#9fb6c9" stop-opacity="0"/><stop offset=".96" stop-color="#b8c8d6" stop-opacity=".35"/><stop offset="1" stop-color="#1c2a1c" stop-opacity=".45"/></radialGradient>
+      <radialGradient id="bAO" cx=".55" cy=".95" r=".45"><stop offset="0" stop-color="#2c3a2c" stop-opacity=".35"/><stop offset="1" stop-color="#2c3a2c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bSpec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".4" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="teeG" x1="0" x2="1"><stop offset="0" stop-color="#cfc8ae"/><stop offset=".35" stop-color="#fbf8ee"/><stop offset="1" stop-color="#bdb59a"/></linearGradient>
+      <radialGradient id="ground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0b240b" stop-opacity=".6"/><stop offset="1" stop-color="#0b240b" stop-opacity="0"/></radialGradient>
+      <clipPath id="bClip"><circle cx="55" cy="52" r="40"/></clipPath>
+    </defs>
+    <ellipse id="ballShadow" cx="60" cy="141" rx="32" ry="7" fill="url(#ground)"/>
+    <g class="tee-g" id="teeG">
+      <path d="M43 92 Q55 100 67 92 L58.5 106 L57 138 Q55 142 53 138 L51.5 106 Z" fill="url(#teeG)" stroke="#a39b80" stroke-width=".6"/>
+      <ellipse cx="55" cy="92.5" rx="12" ry="2.6" fill="#2a2a20" opacity=".25"/>
+    </g>
+    <g class="ball" id="ball">
+      <circle cx="55" cy="52" r="40" fill="url(#bShade)"/>
+      <g id="dimples" clip-path="url(#bClip)"></g>
+      <g clip-path="url(#bClip)" opacity=".78">
+        <text x="63" y="57" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-style="italic" font-size="12" fill="#1d5236" transform="rotate(-10 63 57)">CJ</text>
+      </g>
+      <circle cx="55" cy="52" r="40" fill="url(#bAO)"/>
+      <circle cx="55" cy="52" r="40" fill="url(#bRim)"/>
+      <ellipse cx="41" cy="35" rx="12" ry="8" fill="url(#bSpec)" transform="rotate(-32 41 35)"/>
+      <ellipse cx="37.5" cy="32" rx="3.2" ry="2.2" fill="#fff" transform="rotate(-32 37.5 32)"/>
+    </g>
+  </svg>
+  <span class="tag">LinkedIn ↗</span>
+</a>
 
-<div class="wrap">
-  <aside class="id">
-    <div class="mark" aria-hidden="true">CJ</div>
-    <div>
-      <h1>Cole Johnson</h1>
-      <p class="role">Finance student at Northeastern, building at the intersection of finance, AI, and blockchain.</p>
+<main class="stage">
+  <div class="card">
+    <div class="flip" id="flip" role="region" aria-live="polite" aria-label="Scorecard. Click to turn to the next page.">
+
+      <!-- 1. Cover -->
+      <section class="panel" data-name="Cover">
+        <div class="cover">
+          <div>
+            <svg class="crest" viewBox="0 0 160 160" aria-hidden="true" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+              <defs>
+                <path id="arcTop" d="M 28 80 A 52 52 0 0 1 132 80"/>
+                <path id="arcBot" d="M 22 80 A 58 58 0 0 0 138 80"/>
+              </defs>
+              <circle cx="80" cy="80" r="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+              <circle cx="80" cy="80" r="70" fill="none" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="80" cy="80" r="42" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+              <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="12.5" letter-spacing="3.2" fill="var(--ink)"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COLE JOHNSON</textPath></text>
+              <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="11" letter-spacing="2.6" fill="var(--ink)"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">NORTHEASTERN · 2029</textPath></text>
+              <circle cx="27" cy="82" r="2.2" fill="var(--flag)"/><circle cx="133" cy="82" r="2.2" fill="var(--flag)"/>
+              <line x1="80" y1="44" x2="80" y2="62" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M80.8 44 L92 48 L80.8 52 Z" fill="var(--flag)"/>
+              <text x="80" y="96" text-anchor="middle" font-family="Libre Caslon Display, Georgia, serif" font-size="30" letter-spacing="1" fill="var(--ink)">CJ</text>
+              <line x1="62" y1="104" x2="98" y2="104" stroke="var(--ink)" stroke-width="1"/>
+              <text x="80" y="114" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="7.5" letter-spacing="2" fill="var(--ink)">BOSTON</text>
+            </svg>
+            <h1 class="club">Cole Johnson</h1>
+            <div class="est">Northeastern University · Class of 2029</div>
+            <p class="blurb">Finance student at Northeastern. I build with AI, dig into blockchain data, and spent two seasons working a country club bag room.</p>
+          </div>
+          <div>
+            <div class="ratings">
+              <div class="hd">COURSE RATING</div>
+              <table>
+                <tr><td>School</td><td>Northeastern '29</td></tr>
+                <tr><td>Major</td><td>Finance</td></tr>
+                <tr><td>Minor</td><td>Interdisciplinary AI</td></tr>
+                <tr><td>Rating (GPA)</td><td>3.9</td></tr>
+                <tr><td>Holes played</td><td>5</td></tr>
+              </table>
+            </div>
+            <div class="player">
+              <div class="line"><span class="small">Player</span><span class="hand">Cole Johnson</span></div>
+              <div class="line"><span class="small">Date</span><span class="hand">Nov 30, 2026</span></div>
+            </div>
+          </div>
+        </div>
+              <div class="fine">Page 1 of 4 · Please repair ball marks and replace divots</div>
+      </section>
+
+      <!-- 2. Scorecard -->
+      <section class="panel" data-name="Scorecard" hidden>
+        <span class="smudge" style="right:60px;top:150px"></span><div class="sc-head"><h2>Scorecard</h2><span class="small">Experience · front five</span></div>
+        <div class="grid-wrap">
+          <table class="sc">
+            <thead><tr><th>Hole</th><th>Course</th><th>Yards</th><th>Score</th></tr></thead>
+            <tbody>
+              <tr><td class="no">1</td><td><div class="co">Country Club of New Canaan</div><div class="ro">Bag Room · New Canaan, CT</div></td><td class="yd">APR '24 – JUN '25</td><td class="score"><span class="hand">ran the bag room + range, tournament days</span></td></tr>
+              <tr><td class="no">2</td><td><div class="co">HashWorks Industries</div><div class="ro">Crypto Analysis Intern · Westport, CT</div></td><td class="yd">JUN – AUG '25</td><td class="score"><span class="hand">mapped 50+ Bitcoin ATMs, traced wallets, built a flagging model</span></td></tr>
+              <tr><td class="no">3</td><td><div class="co">Brown Brothers Harriman</div><div class="ro">Capital Partners Bridge Program · New York</div></td><td class="yd">MAY '26</td><td class="score"><span class="hand">comps, DCF + LBO on a live PE case</span></td></tr>
+              <tr><td class="no">4</td><td><div class="co">Haven256</div><div class="ro">AI/Blockchain Intern · Westport, CT</div></td><td class="yd">MAY – SEP '26</td><td class="score"><span class="hand"><span class="circle">4</span> products shipped in 12 weeks, pitched to the partners</span></td></tr>
+              <tr><td class="no">5</td><td><div class="co">AI Northeastern Investment Teams</div><div class="ro">Investment Team Member</div><div class="co" style="margin-top:8px">Global Research &amp; Consulting Group</div><div class="ro">Junior Insights Researcher</div></td><td class="yd">SEP '26 – NOW</td><td class="score"><span class="hand">in play: stock pitches + sustainability articles</span></td></tr>
+              <tr class="out"><td></td><td>Out</td><td>3 internships</td><td><span class="hand">4 products, 1 PE case, still playing</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attest">
+          <div class="line"><span class="small">Scorer</span><span class="hand">C. Johnson</span></div>
+          <div class="line"><span class="small">Attest</span><span class="hand">see LinkedIn</span></div>
+          <div class="line tees"><span class="small">Tees</span>
+            <span class="tee-key"><i style="background:#1b1b1b"></i>Tips<span class="ring" aria-hidden="true"></span></span>
+            <span class="tee-key"><i style="background:#2f5fb3"></i>Blue</span>
+            <span class="tee-key"><i style="background:#fff;border:1px solid #999"></i>White</span>
+            <span class="tee-key"><i style="background:#c8352b"></i>Red</span></div>
+        </div>
+              <div class="fine">Page 2 of 4 · Scores attested on LinkedIn</div>
+      </section>
+
+      <!-- 3. Clubhouse -->
+      <section class="panel" data-name="Clubhouse" hidden>
+        <div class="two">
+          <div>
+            <h2>Member clubs</h2>
+            <ul class="members">
+              <li><div><b>AI Northeastern Investment Teams</b><span>Investment Team Member</span></div><span class="since">SEP '26</span></li>
+              <li><div><b>Global Research &amp; Consulting Group</b><span>Junior Insights Researcher</span></div><span class="since">SEP '26</span></li>
+              <li><div><b>Northeastern Blockchain Club</b><span>Member · crypto custody research</span></div><span class="since">SEP '25</span></li>
+              <li><div><b>Pi Kappa Phi</b><span>Fraternity brother</span></div><span class="since">ACTIVE</span></li>
+              <li><div><b>B+</b><span>Captain</span></div><span class="since">CAPTAIN</span></li>
+              <li><div><b>Weston High School Soccer</b><span>Varsity captain</span></div><span class="since">ALUMNI</span></li>
+            </ul>
+            <div class="bag" aria-label="In the bag">
+              <span>Excel modeling</span><span>Claude Code</span><span>Postgres</span><span>GitHub</span><span>MetaSleuth</span>
+            </div>
+          </div>
+          <div>
+            <h2>Recent rounds</h2>
+            <div class="notes">
+              <p><b>Nov '26</b> · built the Nebius (NBIS) valuation + pitch deck for AI Northeastern</p>
+              <p><b>Fall '26</b> · writing a GRC Insights article on sustainability</p>
+              <p><b>Fall '26</b> · crypto cold-storage research for the Blockchain Club</p>
+              <p><b>Sep '26</b> · presented the Haven256 AI platform to the Managing Partners</p>
+              <p><b>Off the course</b> · golf, soccer, skiing, saxophone</p>
+            </div>
+          </div>
+        </div>
+              <div class="fine">Page 3 of 4 · Members and guests welcome</div>
+      </section>
+
+      <!-- 4. Course map (back of the card) -->
+      <section class="panel" data-name="Course map" hidden>
+        <div class="map-head"><h2>Course map</h2><span class="small">Back of the card · the course so far</span></div>
+        <div class="holes" id="holes"></div>
+        <div class="rules"><span><b>Local rules</b>Click the card to turn the page.</span><span>Hit the ball on the grass for my LinkedIn.</span><span>Arrow keys work too.</span><span>Play it as it lies.</span></div>
+              <div class="fine">Page 4 of 4 · Back of the card</div>
+      </section>
     </div>
-    <div class="tags">
-      <span class="tag">Finance</span><span class="tag">AI</span><span class="tag">Blockchain</span>
-    </div>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#about" class="on">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#activities">Activities</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-      </ul>
-    </nav>
-    <div class="links">
-      <span>Boston, MA</span>
-      <a href="https://www.linkedin.com/in/cole-r-johnson/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </aside>
+  </div>
 
-  <main>
-    <section id="about">
-      <p class="eyebrow">About</p>
-      <p class="lede">I study <strong>finance</strong> at Northeastern's D'Amore-McKim School of Business with a minor in <strong>artificial intelligence</strong>. I've shipped a production AI platform, built DCF and LBO models on a live private equity case, and traced Bitcoin flows for a crypto forensics project.</p>
-      <div class="now">
-        <div><b>Northeastern '29</b><span>BS Business Admin, 3.9 GPA</span></div>
-        <div><b>AI Northeastern</b><span>Investment Team Member</span></div>
-        <div><b>Haven256</b><span>AI/Blockchain Intern, 2026</span></div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <p class="eyebrow">Experience</p>
-      <div class="list">
-        <article class="item">
-          <div class="when">MAY – SEP 2026<small>Westport, CT</small></div>
-          <div>
-            <h3>Haven256 <em>· AI/Blockchain Intern</em></h3>
-            <ul>
-              <li>Took an internal AI platform to production in 12 weeks alongside two interns and senior staff.</li>
-              <li>Shipped four products: a RAG knowledge base over internal firm documents, a contract intelligence tool, a regulatory feed, and a competitive intelligence engine.</li>
-              <li>Built features with Claude Code, Postgres, and AI embeddings, including secrets management and production monitoring, shipped through pull requests, code review, and deploys.</li>
-              <li>Presented the platform and the team's summer work to the firm's Managing Partners.</li>
-            </ul>
-            <div class="chips"><span class="chip">Claude Code</span><span class="chip">Postgres</span><span class="chip">Embeddings</span><span class="chip">GitHub</span></div>
-          </div>
-        </article>
-        <article class="item">
-          <div class="when">MAY 2026<small>New York, NY</small></div>
-          <div>
-            <h3>Brown Brothers Harriman <em>· Capital Partners Bridge Program</em></h3>
-            <ul>
-              <li>Trained in financial modeling, forecasting, debt structures, and covenant analysis on a live PE case.</li>
-              <li>Built comps, a DCF, and an LBO with a four-person team to decide whether to acquire a case company.</li>
-              <li>Pitched our recommendation to BBH professionals using Porter's Five Forces, SWOT, and PESTEL.</li>
-            </ul>
-            <div class="chips"><span class="chip">DCF</span><span class="chip">LBO</span><span class="chip">Comps</span></div>
-          </div>
-        </article>
-        <article class="item">
-          <div class="when">JUN – AUG 2025<small>Westport, CT</small></div>
-          <div>
-            <h3>HashWorks Industries <em>· Crypto Analysis Intern</em></h3>
-            <ul>
-              <li>Researched illicit Bitcoin ATM activity, laying the groundwork for a crypto forensics platform.</li>
-              <li>Documented 50+ Connecticut Bitcoin ATMs on-site, logging operator fees, KYC tiers, and GPS data.</li>
-              <li>Traced peel chains with MetaSleuth to find master wallets and map operator liquidity.</li>
-              <li>Built an Excel model that flags structuring and rapid same-wallet activity from blockchain data.</li>
-              <li>Briefed leadership with two 20+ page reports and scoped a full forensics platform.</li>
-            </ul>
-            <div class="chips"><span class="chip">MetaSleuth</span><span class="chip">On-chain analysis</span><span class="chip">Excel</span></div>
-          </div>
-        </article>
-        <article class="item">
-          <div class="when">APR 2024 – JUN 2025<small>New Canaan, CT</small></div>
-          <div>
-            <h3>Country Club of New Canaan <em>· Bag Room</em></h3>
-            <ul>
-              <li>Maintained the bag room and range and supported tournament operations in a fast-paced setting.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="activities">
-      <p class="eyebrow">Activities</p>
-      <div class="list">
-        <article class="item">
-          <div class="when">SEP 2026 – NOW</div>
-          <div>
-            <h3>AI Northeastern Investment Teams <em>· Investment Team Member</em></h3>
-            <ul>
-              <li>Research companies and build investment theses with a team, using AI tools to speed up analysis.</li>
-              <li>Build shared research tools and models for the team with Claude Code and GitHub.</li>
-              <li>Present stock pitches and research findings to the team.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="item">
-          <div class="when">SEP 2026 – NOW</div>
-          <div>
-            <h3>Global Research and Consulting Group <em>· Junior Insights Researcher</em></h3>
-            <ul>
-              <li>Research sustainability and social change topics using data and expert sources.</li>
-              <li>Write original articles that turn research into clear insights for a broad audience.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="item">
-          <div class="when">SEP 2025 – NOW</div>
-          <div>
-            <h3>Northeastern Blockchain Club <em>· Member</em></h3>
-            <ul>
-              <li>Research cold storage, comparing how hardware and air-gapped wallets secure private keys.</li>
-              <li>Present findings on custody risks and best practices for long-term crypto holdings.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="education">
-      <p class="eyebrow">Education</p>
-      <div class="grid2">
-        <div class="card">
-          <h4>May 2029 · Boston, MA</h4>
-          <p><b>Northeastern University</b><br>D'Amore-McKim School of Business</p>
-          <p style="color:var(--muted);margin-top:8px;font-size:14px">BS Business Administration, Finance concentration, minor in Interdisciplinary AI. Pi Kappa Phi; B+ Captain.</p>
-          <p class="stat" style="margin-top:12px">3.9 <span style="font-size:14px;color:var(--muted);font-weight:400">GPA</span></p>
-        </div>
-        <div class="card">
-          <h4>June 2025 · Weston, CT</h4>
-          <p><b>Weston High School</b><br>High School Diploma</p>
-          <p style="color:var(--muted);margin-top:8px;font-size:14px">4-year Principal Honor Roll. Varsity Soccer captain.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <p class="eyebrow">Skills &amp; Interests</p>
-      <div class="grid2">
-        <div class="card">
-          <h4>Tools</h4>
-          <div class="chips" style="margin:0">
-            <span class="chip">Excel modeling</span><span class="chip">Claude Code</span><span class="chip">Postgres</span><span class="chip">GitHub</span><span class="chip">MetaSleuth</span><span class="chip">Blockchain.com</span><span class="chip">ChatGPT</span>
-          </div>
-        </div>
-        <div class="card">
-          <h4>Outside work</h4>
-          <p>Saxophone, soccer, golf, skiing, video games, and Boston sports.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>© 2026 Cole Johnson · Boston, MA</footer>
-  </main>
-</div>
+  <nav class="controls" aria-label="Scorecard panels">
+    <button class="arrow" id="prev" type="button" aria-label="Previous panel">←</button>
+    <div class="tabs" id="tabs"></div>
+    <button class="arrow" id="next" type="button" aria-label="Next panel">→</button>
+  </nav>
+  <p class="hint">click the card to turn the page</p>
+</main>
 
 <script>
-// Highlight the nav link for the section in view
 (() => {
-  const links = [...document.querySelectorAll('nav a')];
-  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(l => l.classList.remove('on'));
-        map.get(e.target.id)?.classList.add('on');
-      }
+  // ---------- course map: one drawn hole per stop ----------
+  const holes = [
+    { n: 1, name: "Country Club", when: "2024–25", note: "where it started", shape: 0 },
+    { n: 2, name: "HashWorks", when: "Summer '25", note: "crypto forensics", shape: 1 },
+    { n: 3, name: "BBH", when: "May '26", note: "PE case, NYC", shape: 2 },
+    { n: 4, name: "Haven256", when: "Summer '26", note: "birdie: 4 products", shape: 1, flip: true },
+    { n: 5, name: "AI Northeastern + GRC", when: "Now", note: "in play", shape: 0, flip: true, here: true },
+    { n: 19, name: "19th hole", when: "Say hi", note: "find me on LinkedIn", shape: 3 }
+  ];
+  const fairways = [
+    "M30 118 C 60 90, 90 96, 120 72 S 170 40, 196 34",
+    "M30 116 C 70 116, 90 60, 130 64 S 180 70, 196 36",
+    "M34 112 C 70 104, 120 92, 196 40",
+    "M40 100 Q 110 70, 190 70"
+  ];
+  const wrap = document.getElementById("holes");
+  holes.forEach(h => {
+    const d = fairways[h.shape];
+    const flip = h.flip ? 'transform="translate(226 0) scale(-1 1)"' : "";
+    const green = h.shape === 3 ? "" : `<ellipse cx="196" cy="34" rx="20" ry="14" fill="var(--green)" stroke="var(--ink)" stroke-width="1"/>
+      <line x1="198" y1="34" x2="198" y2="8" stroke="var(--ink)" stroke-width="1.6"/><path d="M198 8 l13 4 -13 4z" fill="var(--flag)"/>
+      <ellipse cx="${150 + h.n * 3}" cy="${92 - h.n}" rx="13" ry="6" fill="var(--sand)" stroke="#cdbf8f" stroke-width=".8"/>`;
+    const clubhouse = h.shape === 3 ? `<rect x="150" y="44" width="52" height="36" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><path d="M144 46 L176 24 L208 46" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="170" y="60" width="12" height="20" fill="none" stroke="var(--ink)"/>` : "";
+    const el = document.createElement("div");
+    el.className = "hole" + (h.here ? " here" : "");
+    el.innerHTML = `
+      <svg viewBox="0 0 226 132" aria-hidden="true">
+        <g ${flip}>
+          <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+          <path d="${d}" fill="none" stroke="var(--fair)" stroke-width="27" stroke-linecap="round"/>
+          <path d="${d}" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 6" opacity=".9"/>
+          <rect x="${h.shape === 3 ? 30 : 22}" y="${h.shape === 3 ? 94 : 110}" width="16" height="10" rx="2" fill="var(--green)" stroke="var(--ink)"/>
+          ${green}${clubhouse}
+        </g>
+        <circle cx="${h.flip ? 206 : 20}" cy="20" r="14" fill="${h.here ? "var(--flag)" : "var(--ink)"}"/>
+        <text x="${h.flip ? 206 : 20}" y="25" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="#fff">${h.n}</text>
+      </svg>
+      <div class="cap"><b>${h.name}</b><span>${h.when}</span></div>
+      <span class="hand">${h.note}</span>`;
+    if (h.n === 19) {
+      const a = document.createElement("a");
+      a.href = "https://www.linkedin.com/in/cole-r-johnson/"; a.target = "_blank"; a.rel = "noopener";
+      a.style.textDecoration = "none"; a.appendChild(el); wrap.appendChild(a);
+    } else wrap.appendChild(el);
+  });
+
+  // ---------- flipping ----------
+  const flipEl = document.getElementById("flip");
+  const panels = [...flipEl.querySelectorAll(".panel")];
+  const tabs = document.getElementById("tabs");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, busy = false;
+
+  panels.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = p.dataset.name;
+    b.addEventListener("click", e => { e.stopPropagation(); go(i); });
+    tabs.appendChild(b);
+  });
+  function mark() { [...tabs.children].forEach((b, i) => b.setAttribute("aria-current", i === cur)); }
+
+  function show(i) { panels.forEach((p, j) => p.hidden = j !== i); cur = i; mark(); }
+  // Turn the page like a pamphlet: the top page swings open around its left edge and the next page is underneath.
+  function go(i, dir) {
+    i = (i + panels.length) % panels.length;
+    if (i === cur || busy) return;
+    if (reduce || innerWidth <= 760 || !flipEl.animate) return show(i);
+    dir = dir || (i > cur ? 1 : -1);
+    busy = true;
+    const from = panels[cur], to = panels[i];
+    const over = dir > 0 ? from : to, under = dir > 0 ? to : from;
+    under.hidden = false; over.hidden = false;
+    over.classList.add("turning");
+    const open = { transform: "rotateY(-128deg)", filter: "brightness(.72)" }, flat = { transform: "rotateY(0deg)", filter: "brightness(1)" };
+    const shade = under.animate(dir > 0 ? [{ filter: "brightness(.8)" }, { filter: "brightness(1)" }] : [{ filter: "brightness(1)" }, { filter: "brightness(.8)" }], { duration: 720, easing: "ease-in-out" });
+    const a = over.animate(dir > 0 ? [flat, open] : [open, flat], { duration: 720, easing: "cubic-bezier(.45,.05,.3,1)" });
+    cur = i; mark();
+    a.onfinish = () => {
+      over.classList.remove("turning");
+      from.hidden = true; to.hidden = false;
+      busy = false;
+    };
+  }
+
+  flipEl.addEventListener("click", e => { if (e.target.closest("a")) return; go(cur + 1, 1); });
+  document.getElementById("next").addEventListener("click", () => go(cur + 1, 1));
+  document.getElementById("prev").addEventListener("click", () => go(cur - 1, -1));
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") go(cur + 1, 1);
+    if (e.key === "ArrowLeft") go(cur - 1, -1);
+  });
+  const slug = n => n.toLowerCase().replace(/\s+/g, "-");
+  const fromHash = () => { const k = panels.findIndex(p => slug(p.dataset.name) === location.hash.slice(1)); return k < 0 ? 0 : k; };
+
+  // Golf ball dimples: evenly spaced points on a sphere, foreshortened toward the edge. One clean cup each.
+  (() => {
+    const g = document.getElementById("dimples"); if (!g) return;
+    const NS = "http://www.w3.org/2000/svg", cx = 55, cy = 52, R = 40, N = 190, ga = Math.PI * (3 - Math.sqrt(5));
+    const tiltX = -0.35, tiltY = 0.25, frag = document.createDocumentFragment();
+    const add = attrs => { const e = document.createElementNS(NS, "ellipse"); for (const k in attrs) e.setAttribute(k, attrs[k]); frag.appendChild(e); };
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = ga * i;
+      const x = Math.cos(t) * r, z = Math.sin(t) * r;
+      const y2 = y * Math.cos(tiltX) - z * Math.sin(tiltX), z2 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+      const x3 = x * Math.cos(tiltY) + z2 * Math.sin(tiltY), z3 = -x * Math.sin(tiltY) + z2 * Math.cos(tiltY);
+      if (z3 <= 0.1) continue;
+      const px = cx + x3 * R, py = cy + y2 * R, s0 = 3.1, rx = s0 * z3, rot = `rotate(${(Math.atan2(y2, x3) * 180 / Math.PI).toFixed(1)} ${px.toFixed(2)} ${py.toFixed(2)})`;
+      add({ cx: px.toFixed(2), cy: py.toFixed(2), rx: rx.toFixed(2), ry: s0, transform: rot, fill: "rgba(128,138,130,.20)" });
+      add({ cx: (px + 0.7).toFixed(2), cy: (py + 0.8).toFixed(2), rx: (rx * 0.62).toFixed(2), ry: (s0 * 0.62).toFixed(2), transform: rot, fill: "rgba(255,255,255,.55)" });
+    }
+    g.appendChild(frag);
+  })();
+
+  // Click the ball: it launches straight up, then LinkedIn opens and the ball re-tees.
+  (() => {
+    const link = document.getElementById("ballLink"); if (!link) return;
+    const ball = document.getElementById("ball"), tee = document.getElementById("teeG"), shadow = document.getElementById("ballShadow");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let busy = false;
+    link.addEventListener("click", e => {
+      if (reduce || !ball.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;   // normal link behavior
+      e.preventDefault(); if (busy) return; busy = true;
+      const url = link.href;
+      ball.animate([
+        { transform: "translateY(0) scale(1)", opacity: 1 },
+        { transform: "translateY(8px) scale(1.04,.94)", opacity: 1, offset: 0.12 },
+        { transform: "translateY(-380px) scale(.55)", opacity: 1, offset: 0.6 },
+        { transform: "translateY(-760px) scale(.2)", opacity: 0 }
+      ], { duration: 900, easing: "cubic-bezier(.3,.1,.3,1)", fill: "forwards" });
+      shadow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, delay: 100, fill: "forwards" });
+      tee.animate([{ transform: "rotate(0)" }, { transform: "rotate(-5deg)" }, { transform: "rotate(3deg)" }, { transform: "rotate(0)" }], { duration: 450, delay: 110, easing: "ease-out" });
+      setTimeout(() => { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; }, 750);
+      setTimeout(() => {
+        [ball, shadow].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+        ball.animate([{ opacity: 0, transform: "translateY(-16px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
+        busy = false;
+      }, 1600);
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main section').forEach(s => io.observe(s));
+  })();
+  // Scale the fixed-size card so it always fits the window on desktop
+  const card = document.querySelector(".card");
+  function fit() {
+    if (innerWidth <= 760) { card.style.transform = ""; return; }
+    const ctrl = document.querySelector(".controls").offsetHeight + document.querySelector(".hint").offsetHeight + 16 * 2 + 40;
+    const sc = Math.min(1, (innerWidth - 40) / 880, (innerHeight - ctrl) / 560);
+    card.style.transform = `rotate(-1.2deg) scale(${sc.toFixed(3)})`;
+    card.style.margin = `${(560 * (sc - 1) / 2).toFixed(1)}px ${(880 * (sc - 1) / 2).toFixed(1)}px`;
+  }
+  addEventListener("resize", fit);
+  document.fonts?.ready.then(fit);
+  fit();
+  show(fromHash());
+  window.addEventListener("hashchange", () => go(fromHash()));
 })();
 </script>
-
 </body>
 </html>

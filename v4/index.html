@@ -164,8 +164,10 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
 .members b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; }
 .members span { font-size: 14px; color: var(--ink-soft); }
 .members .since { font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; white-space: nowrap; }
-.notes { background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); padding-top: 2px; }
-.notes p { margin: 0; font-family: var(--hand); color: var(--pencil); font-size: 21px; line-height: 32px; }
+.notes { --lh: 32px; }
+/* each written line gets its own rule, drawn per paragraph so the rules can never drift away from the text */
+.notes p { margin: 0; padding-left: 14px; text-indent: -14px; font-family: var(--hand); color: var(--pencil); font-size: 21px; line-height: var(--lh);
+  background: linear-gradient(to bottom, transparent calc(var(--lh) - 1.5px), var(--rule) calc(var(--lh) - 1.5px)) 0 0 / 100% var(--lh) repeat-y; }
 .notes p b { font-weight: 400; color: var(--ink); }
 .bag { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
 .bag span { border: 1.3px solid var(--ink); border-radius: 3px; padding: 2px 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
@@ -240,8 +242,8 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   .sc-head h2, .map-head h2 { font-size: 26px; }
   .attest { margin-top: 10px; }
   .attest .hand { font-size: 20px; }
-  .notes p { font-size: 19px; line-height: 30px; }
-  .notes { background: repeating-linear-gradient(transparent 0 29px, var(--rule) 29px 30px); }
+  .notes { --lh: 30px; }
+  .notes p { font-size: 19px; }
   .members li { padding: 6px 0; }
   .holes { gap: 10px; }
   .hole { padding: 6px 8px 8px; }
@@ -371,7 +373,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
             </div>
             <div class="player">
               <div class="line"><span class="small">Player</span><span class="hand">Cole Johnson</span></div>
-              <div class="line"><span class="small">Date</span><span class="hand">Nov 30, 2026</span></div>
+              <div class="line"><span class="small">Date</span><span class="hand">Dec 17, 2026</span></div>
             </div>
           </div>
         </div>
@@ -389,7 +391,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
               <tr><td class="no">2</td><td><div class="co">HashWorks Industries</div><div class="ro">Crypto Analysis Intern · Westport, CT</div></td><td class="yd">JUN – AUG '25</td><td class="score"><span class="hand">mapped 50+ Bitcoin ATMs, traced wallets, built a flagging model</span></td></tr>
               <tr><td class="no">3</td><td><div class="co">Brown Brothers Harriman</div><div class="ro">Capital Partners Bridge Program · New York</div></td><td class="yd">MAY '26</td><td class="score"><span class="hand">comps, DCF + LBO on a live PE case</span></td></tr>
               <tr><td class="no">4</td><td><div class="co">Haven256</div><div class="ro">AI/Blockchain Intern · Westport, CT</div></td><td class="yd">MAY – SEP '26</td><td class="score"><span class="hand"><span class="circle">4</span> products shipped in 12 weeks, pitched to the partners</span></td></tr>
-              <tr><td class="no">5</td><td><div class="co">AI Northeastern Investment Teams</div><div class="ro">Investment Team Member</div><div class="co" style="margin-top:8px">Global Research &amp; Consulting Group</div><div class="ro">Junior Insights Researcher</div></td><td class="yd">SEP '26 – NOW</td><td class="score"><span class="hand">in play: stock pitches + sustainability articles</span></td></tr>
+              <tr><td class="no">5</td><td><div class="co">AI Northeastern Investment Teams</div><div class="ro">Junior Platforms Analyst</div><div class="co" style="margin-top:8px">Global Research &amp; Consulting Group</div><div class="ro">Junior Insights Researcher</div></td><td class="yd">SEP '26 – NOW</td><td class="score"><span class="hand">in play: Nebius Buy pitch + an article on who pays for AI's power</span></td></tr>
               <tr class="out"><td></td><td>Out</td><td>3 internships</td><td><span class="hand">4 products, 1 PE case, still playing</span></td></tr>
             </tbody>
           </table>
@@ -412,10 +414,9 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
           <div>
             <h2>Member clubs</h2>
             <ul class="members">
-              <li><div><b>AI Northeastern Investment Teams</b><span>Investment Team Member</span></div><span class="since">SEP '26</span></li>
+              <li><div><b>AI Northeastern Investment Teams</b><span>Junior Platforms Analyst</span></div><span class="since">SEP '26</span></li>
               <li><div><b>Global Research &amp; Consulting Group</b><span>Junior Insights Researcher</span></div><span class="since">SEP '26</span></li>
-              <li><div><b>Northeastern Blockchain Club</b><span>Member · crypto custody research</span></div><span class="since">SEP '25</span></li>
-              <li><div><b>Pi Kappa Phi</b><span>Fraternity brother</span></div><span class="since">ACTIVE</span></li>
+              <li><div><b>Pi Kappa Phi</b><span>Philanthropy Chair (Elected)</span></div><span class="since">ACTIVE</span></li>
               <li><div><b>B+</b><span>Captain</span></div><span class="since">CAPTAIN</span></li>
               <li><div><b>Weston High School Soccer</b><span>Varsity captain</span></div><span class="since">ALUMNI</span></li>
             </ul>
@@ -426,10 +427,10 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
           <div>
             <h2>Recent rounds</h2>
             <div class="notes">
-              <p><b>Nov '26</b> · built the Nebius (NBIS) valuation + pitch deck for AI Northeastern</p>
-              <p><b>Fall '26</b> · writing a GRC Insights article on sustainability</p>
-              <p><b>Fall '26</b> · crypto cold-storage research for the Blockchain Club</p>
-              <p><b>Sep '26</b> · presented the Haven256 AI platform to the Managing Partners</p>
+              <p><b>Dec '26</b> · pitched Nebius (NBIS) as a Buy at Pitch Day</p>
+              <p><b>Dec '26</b> · wrote "Who Pays for AI's Power?" for GRC</p>
+              <p><b>Fall '26</b> · elected Philanthropy Chair of Pi Kappa Phi</p>
+              <p><b>Sep '26</b> · presented Haven256's AI platform to partners</p>
               <p><b>Off the course</b> · golf, soccer, skiing, saxophone</p>
             </div>
           </div>

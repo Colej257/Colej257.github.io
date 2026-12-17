@@ -166,8 +166,8 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
 .members .since { font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; white-space: nowrap; }
 .notes { --lh: 32px; }
 /* each written line gets its own rule, drawn per paragraph so the rules can never drift away from the text */
-.notes p { margin: 0; padding-left: 14px; text-indent: -14px; font-family: var(--hand); color: var(--pencil); font-size: 21px; line-height: var(--lh);
-  background: linear-gradient(to bottom, transparent calc(var(--lh) - 1.5px), var(--rule) calc(var(--lh) - 1.5px)) 0 0 / 100% var(--lh) repeat-y; }
+/* the rule under each note is a real border, which stays smooth when the card is tilted (a background gradient turns into stair-steps) */
+.notes p { margin: 0; font-family: var(--hand); color: var(--pencil); font-size: 21px; line-height: calc(var(--lh) - 1px); border-bottom: 1px solid var(--rule-dark, #9fb8a8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .notes p b { font-weight: 400; color: var(--ink); }
 .bag { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
 .bag span { border: 1.3px solid var(--ink); border-radius: 3px; padding: 2px 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
@@ -255,6 +255,9 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
   .controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(40,80,40,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .tabs button { padding: 6px 10px; font-size: 12px; }
   .hint { display: none; }
+  /* phones: the card lies flat and notes may wrap, so rule every written line */
+  .notes p { white-space: normal; overflow: visible; border-bottom: 0; line-height: var(--lh); padding-left: 14px; text-indent: -14px;
+    background: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), #9fb8a8 calc(var(--lh) - 1px)) 0 0 / 100% var(--lh) repeat-y; }
   /* footer page number sits under the content, not on top of it */
   .panel { padding-bottom: 18px; }
   .fine { position: static; margin-top: 18px; }

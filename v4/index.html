@@ -86,7 +86,7 @@ button { font: inherit; }
 .card {
   position: relative; z-index: 1;
   width: min(880px, 100%);
-  transform: rotate(-1.2deg);
+  transform: none; /* card sits level so ruled lines and handwriting stay straight */
 }
 .flip { cursor: pointer; perspective: 2400px; perspective-origin: 50% 50%; }
 .panel {
@@ -606,7 +606,7 @@ table.sc tr.out .hand { text-transform: none; letter-spacing: 0; font-weight: 40
     if (innerWidth <= 760) { card.style.transform = ""; return; }
     const ctrl = document.querySelector(".controls").offsetHeight + document.querySelector(".hint").offsetHeight + 16 * 2 + 40;
     const sc = Math.min(1, (innerWidth - 40) / 880, (innerHeight - ctrl) / 560);
-    card.style.transform = `rotate(-1.2deg) scale(${sc.toFixed(3)})`;
+    card.style.transform = `scale(${sc.toFixed(3)})`;
     card.style.margin = `${(560 * (sc - 1) / 2).toFixed(1)}px ${(880 * (sc - 1) / 2).toFixed(1)}px`;
   }
   addEventListener("resize", fit);
